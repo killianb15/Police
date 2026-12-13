@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unité d'intervention : Opération Coffre-Fort</title>
+<script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js", "three/addons/": "./lib/three/addons/" } }</script>
+<style>
+  [hidden] { display: none !important; }
+  :root { --fond: #0f141b; --panneau: #18202b; --bord: #2b3747; --texte: #e6edf5; --doux: #8fa1b5; --or: #f2c14e; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--fond); color: var(--texte); font: 14px/1.35 "Segoe UI", system-ui, sans-serif; overflow: hidden; user-select: none; }
+  button { font: inherit; color: inherit; background: #243041; border: 1px solid var(--bord); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+  button:hover:not(:disabled) { background: #2f3e54; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.on { background: #3b5a85; border-color: #6fa0e0; }
+  kbd { font: 11px monospace; background: #0d1219; border: 1px solid #3a4658; border-radius: 3px; padding: 0 4px; margin-left: 4px; color: var(--doux); }
+  .petit { font-size: 12px; color: var(--doux); }
+
+  #app { display: flex; height: 100%; }
+  /* --- panneau de l'équipe : 20 % --- */
+  #equipe { transition: width .7s cubic-bezier(.4, 0, .2, 1), min-width .7s cubic-bezier(.4, 0, .2, 1), padding .7s, opacity .5s; }
+  body.en-cinematique #equipe { width: 0; min-width: 0; padding: 0; opacity: 0; overflow: hidden; border: 0; }
+  #equipe { width: 20%; min-width: 250px; display: flex; flex-direction: column; gap: 6px; padding: 6px; background: var(--panneau); border-right: 1px solid var(--bord); }
+  .carte { flex: 1; min-height: 0; display: flex; gap: 8px; padding: 8px; border-radius: 10px; background: linear-gradient(135deg, #202b39, #1a232f); border: 2px solid transparent; border-left: 5px solid var(--accent); cursor: pointer; transition: border-color .15s, background .15s; overflow: hidden; }
+  .carte:hover { background: #233042; }
+  .carte.sel { border-color: var(--accent); background: #26354a; box-shadow: 0 0 14px -4px var(--accent); }
+  .carte.touche { background: #4a1f25; }
+  .portrait { position: relative; flex: 0 0 auto; width: clamp(64px, 40%, 140px); max-height: 100%; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: radial-gradient(circle at 50% 35%, #46586f, #1b2430); align-self: center; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .portrait .niv { position: absolute; left: 4px; bottom: 4px; font: 700 11px system-ui, sans-serif; background: #000b; color: var(--or); padding: 1px 6px; border-radius: 4px; }
+  .arme, .traits { font-size: 11px; color: var(--doux); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .traits { color: #d9c48a; }
+  .portrait .num { position: absolute; left: 4px; top: 4px; font: 700 12px monospace; background: #000a; padding: 0 5px; border-radius: 4px; }
+  .portrait .ko { display: none; position: absolute; inset: 0; place-items: center; font-weight: 800; color: #ff6b6b; background: #000a; letter-spacing: 1px; }
+  .carte.ko .portrait img { filter: grayscale(1) brightness(.6); }
+  .carte.ko .portrait .ko { display: grid; }
+  .infos { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; justify-content: center; }
+  .nom { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .role { font-size: 12px; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pv { position: relative; height: 16px; background: #0c1117; border-radius: 4px; overflow: hidden; border: 1px solid #000; }
+  .pv-barre { height: 100%; transition: width .25s, background .25s; }
+  .pv::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#ffffff2e, transparent 55%); pointer-events: none; }
+  .pv-txt { position: absolute; inset: 0; text-align: center; font: 700 11px/16px monospace; text-shadow: 0 1px 2px #000; }
+  .statut { font-size: 12px; color: #c9d6e3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .roe { display: flex; gap: 3px; }
+  .roe button { flex: 1; padding: 2px 0; font-size: 11px; border-radius: 4px; }
+  .equip { display: flex; gap: 8px; font-size: 12px; color: var(--doux); align-items: center; flex-wrap: wrap; }
+  .equip img { height: 15px; vertical-align: middle; margin-right: 2px; }
+
+  /* --- mission : 80 % --- */
+  #mission { position: relative; flex: 1; overflow: hidden; }
+  #mission canvas { display: block; width: 100%; height: 100%; }
+  #etiquettes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .etiq { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; transform-origin: 0 0; }
+  .etiq > * { transform: translateX(-50%); position: relative; left: 0; }
+  .etiq .bulle { background: #fff; color: #111; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 8px; white-space: nowrap; position: absolute; bottom: 14px; box-shadow: 0 2px 6px #0008; }
+  .etiq.ennemi .bulle { background: #ffd6d6; }
+  .repere { position: absolute; left: 0; top: 0; margin: -9px 0 0 6px; font: 700 11px/1 sans-serif; color: #fff; background: #0b1118dd; border-left: 3px solid var(--accent, #7fd3ff); padding: 3px 6px; border-radius: 3px; white-space: nowrap; }
+  .repere.encours { background: #7a5a00dd; }
+  #barre button.top { background: #d98e04; color: #111; font-weight: 700; animation: clignote 1s infinite alternate; }
+  @keyframes clignote { from { filter: brightness(1); } to { filter: brightness(1.35); } }
+  .etiq .tag { font: 700 10px/1 sans-serif; padding: 3px 5px; border-radius: 4px; white-space: nowrap; letter-spacing: .5px; }
+  .tag.clignote { animation: clignote .5s infinite alternate; }
+  .tag.rouge { background: #c1121f; } .tag.jaune { background: #e9c46a; color: #222; } .tag.vert { background: #2d9a5a; } .tag.bleu { background: #2b6cb0; } .tag.gris { background: #555c; } .tag.civ { background: #d4a373; color: #222; }
+  .tag.pvmini { width: 34px; height: 5px; padding: 0; background: #000a; display: flex; overflow: visible; position: relative; }
+  .tag.pvmini i { display: block; height: 100%; background: #6fdc8c; border-radius: 2px; }
+  .tag.pvmini b.abri { position: absolute; right: -15px; top: -6px; font: 700 12px sans-serif; color: #6fdc8c; text-shadow: 0 0 3px #000, 0 0 2px #000; }
+  .equip .blessure { color: #ff8a8a; background: #4a1f25; border-radius: 4px; padding: 0 5px; font-size: 11px; font-weight: 600; }
+  .tag.pvmini em { position: absolute; left: -14px; top: -4px; font: 700 10px monospace; font-style: normal; color: #fff; text-shadow: 0 0 3px #000; }
+
+  .hud { position: absolute; background: #0d131cc8; border: 1px solid #ffffff14; border-radius: 10px; padding: 8px 12px; backdrop-filter: blur(10px) saturate(1.2); box-shadow: 0 8px 28px #0007, inset 0 1px 0 #ffffff0d; }
+  /* vignettage léger : recentre le regard sur l'action, adoucit les bords de l'image */
+  #vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 48%, transparent 65%, #05080c80 100%); }
+  /* pause : un fin cadre doré rappelle que le temps est arrêté */
+  #mission.en-pause #vignette { box-shadow: inset 0 0 0 3px #f2c14e99, inset 0 0 70px #f2c14e22; }
+  #haut-g { left: 10px; top: 10px; display: flex; gap: 14px; align-items: baseline; }
+  #haut-g b { font-size: 15px; }
+  #haut-g { pointer-events: auto; align-items: center; } #btn-menu { padding: 2px 10px; font-size: 16px; }
+  .modal.pause-menu .boite { background: #131b26; border: 1px solid var(--bord); border-top: 4px solid var(--or); border-radius: 10px; padding: 20px 22px; width: min(360px, 92vw); display: flex; flex-direction: column; gap: 8px; }
+  .modal.pause-menu h2 { margin: 0 0 6px; color: var(--or); }
+  .modal.pause-menu button { padding: 11px; font-size: 15px; text-align: left; }
+  #etiquettes.sans-etiq .etiq:not(.police) .tag { display: none; } #chrono { font: 700 18px monospace; color: var(--or); }
+  #objectifs { right: 10px; top: 10px; min-width: 260px; font-size: 13px; }
+  #objectifs b { display: block; margin-bottom: 4px; color: var(--or); }
+  #objectifs .ok { color: #6fdc8c; } #objectifs .rate { color: #ff7b7b; }
+  #pause { left: 50%; top: 10px; transform: translateX(-50%); font-weight: 700; letter-spacing: 1px; color: var(--or); border-color: #f2c14e99; animation: respire 2.4s ease-in-out infinite; }
+  @keyframes respire { 50% { box-shadow: 0 8px 28px #0007, 0 0 18px -2px #f2c14e66; } }
+  /* barre d'ordres : centrée dans la place libre à gauche de la mini-carte, jamais dessous */
+  #barre { left: 10px; right: 222px; bottom: 10px; margin-inline: auto; width: fit-content; max-width: calc(100% - 232px); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; align-items: center; white-space: nowrap; padding: 6px 8px; }
+  #mission:has(#minicarte[hidden]) #barre { right: 10px; max-width: calc(100% - 20px); }
+  #barre button { padding: 5px 9px; }
+  #barre button:hover:not(:disabled) { border-color: #6f86a6; }
+  #barre .sel-noms { padding: 0 4px; color: #fff; }
+  #barre .grp { display: flex; gap: 2px; } #barre .grp button { border-radius: 0; } #barre .grp button:first-child { border-radius: 6px 0 0 6px; } #barre .grp button:last-child { border-radius: 0 6px 6px 0; }
+  .sel-noms { font-weight: 600; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+  /* journal des messages : compact, translucide, les plus récents en bas */
+  #messages { position: absolute; left: 10px; bottom: calc(var(--h-barre, 46px) + 20px); display: flex; flex-direction: column; align-items: flex-start; gap: 3px; pointer-events: none; max-width: min(520px, 42%); }
+  .msg { background: #0b1118b8; backdrop-filter: blur(6px); border-left: 3px solid #6c7a8c; padding: 3px 10px; border-radius: 4px; font-size: 13px; text-shadow: 0 1px 2px #000; transition: opacity .8s; animation: entre .25s ease-out; }
+  @keyframes entre { from { opacity: 0; transform: translateX(-12px); } }
+  .msg b.n { display: inline-block; margin-left: 6px; font-size: 11px; color: var(--or); }
+  .msg b.n.pulse { animation: pulse .35s ease-out; } @keyframes pulse { 40% { transform: scale(1.5); } }
+  @media (max-width: 1400px) { #barre kbd { display: none; } #barre button { padding: 4px 7px; } }
+  .msg.alerte { border-color: #e9c46a; } .msg.bon { border-color: #4caf50; } .msg.mauvais { border-color: #e63946; background: #3a1418c8; font-weight: 600; }
+  .msg.vieux { opacity: 0; }
+  #menu { position: fixed; z-index: 20; min-width: 230px; background: #121a25ee; backdrop-filter: blur(10px); border: 1px solid #3b4a60; border-radius: 10px; padding: 4px; box-shadow: 0 10px 34px #000b; animation: ouvre .12s ease-out; }
+  @keyframes ouvre { from { opacity: 0; transform: scale(.96); } }
+  #menu .titre { padding: 4px 8px 6px; font-weight: 700; color: var(--or); border-bottom: 1px solid var(--bord); margin-bottom: 4px; }
+  #menu button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 7px 10px; }
+  #menu button { border-left: 3px solid transparent; border-radius: 6px; }
+  #menu button:hover:not(:disabled) { background: #2b3d56; border-left-color: var(--or); }
+  #menu small { display: block; color: #ff9b9b; font-size: 11px; }
+  #infobulle { position: fixed; z-index: 15; pointer-events: none; background: #0b1118e8; border: 1px solid #ffffff1a; padding: 4px 9px; border-radius: 6px; font-size: 12px; box-shadow: 0 4px 14px #0008; }
+
+  /* --- écrans --- */
+  .modal { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: radial-gradient(circle at 30% 20%, #1d2a3acc, #070a0ef2); }
+  .brief { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; width: min(1250px, 94vw); max-height: 92vh; overflow: auto; background: #121a24f2; border: 1px solid var(--bord); border-radius: 14px; padding: 26px 30px; }
+  .brief h1 { margin: 2px 0 10px; font-size: 30px; color: var(--or); } .sur { color: var(--doux); text-transform: uppercase; letter-spacing: 2px; font-size: 12px; }
+  .brief h3 { margin: 16px 0 6px; } .brief ul { margin: 0; padding-left: 18px; } .aide li { font-size: 13px; color: #c3cfdc; margin-bottom: 3px; }
+  .choix { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choix-carte { display: flex; gap: 10px; padding: 8px; border-radius: 10px; background: #1b2430; border: 2px solid #2a3544; cursor: pointer; opacity: .7; }
+  .choix-carte.pris { opacity: 1; border-color: var(--accent); background: #22303f; box-shadow: 0 0 12px -5px var(--accent); }
+  .choix-carte img { width: 74px; height: 74px; border-radius: 8px; background: radial-gradient(circle at 50% 35%, #46586f, #1b2430); }
+  .choix-carte b { display: block; color: var(--accent); } .choix-carte i { display: block; font-size: 12px; color: #c3cfdc; } .choix-carte span { font-size: 12px; color: var(--doux); }
+  .gros { margin-top: 14px; width: 100%; padding: 12px; font-size: 17px; font-weight: 700; background: #2c5a2f; border-color: #4caf50; }
+  .gros:hover:not(:disabled) { background: #377a3b; }
+  .fin-boite { width: min(520px, 92vw); background: #121a24f5; border: 1px solid var(--bord); border-radius: 14px; padding: 24px 30px; text-align: center; }
+  .fin-boite h1 { margin: 0; } .gagne h1 { color: #6fdc8c; } .perdu h1 { color: #ff6b6b; }
+  .raison { color: var(--doux); margin: 4px 0 8px; }
+  .etoiles span { font-size: 54px; color: #3a4554; margin: 0 4px; } .etoiles span.on { color: var(--or); text-shadow: 0 0 18px #f2c14e88; }
+  .fin-boite table { width: 100%; border-collapse: collapse; margin: 10px 0; text-align: left; }
+  .fin-boite td { padding: 4px 6px; border-bottom: 1px solid #222d3a; } .fin-boite td:nth-child(2) { text-align: center; color: var(--doux); } .fin-boite td:last-child { text-align: right; font-family: monospace; }
+  .fin-boite .neg { color: #ff7b7b; } .fin-boite .total td { font-weight: 700; color: var(--or); font-size: 16px; border: 0; }
+  #minicarte { right: 10px; bottom: 10px; padding: 6px; line-height: 0; }
+  #minicarte canvas { cursor: pointer; image-rendering: pixelated; }
+  #minicarte .nord { position: absolute; right: 8px; top: 6px; width: 20px; height: 20px; border-radius: 50%; background: #0b1118; border: 1px solid #c1121f; font: 700 11px/18px sans-serif; text-align: center; color: #ff6b6b; }
+  #minicarte .vitesse { position: absolute; left: 8px; top: 8px; font: 700 13px/1 monospace; color: var(--or); text-shadow: 0 0 3px #000; }
+  .fin-boite table.bilan { font-size: 12px; } .fin-boite table.bilan th { font-weight: 600; color: var(--doux); text-align: center; padding: 2px 4px; }
+  .fin-boite table.bilan td { text-align: center !important; font-family: inherit !important; } .fin-boite table.bilan td:first-child { text-align: left !important; padding-left: 6px; }
+  /* finitions des écrans : apparitions, fin de mission révélée pas à pas */
+  .modal:not([hidden]) { animation: m-fondu .25s ease-out; }
+  .modal .brief, .modal .boite, .modal .fin-boite { animation: m-ouvre .35s cubic-bezier(.2,.9,.3,1.12); }
+  @keyframes m-fondu { from { opacity: 0; } } @keyframes m-ouvre { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+  .modal.pause-menu { backdrop-filter: blur(4px) saturate(.6); background: #070a0ec0; }
+  .modal.pause-menu button { transition: border-color .15s, background .15s, transform .15s; }
+  .modal.pause-menu button:hover { transform: translateX(3px); border-color: var(--or); }
+  .choix-carte { transition: opacity .15s, border-color .15s, background .15s, transform .15s, box-shadow .15s; }
+  .choix-carte:hover { opacity: 1; transform: translateY(-2px); }
+  .fin-boite { position: relative; overflow: hidden; box-shadow: 0 30px 90px #000c; border-top: 4px solid; }
+  .fin-boite.gagne { border-top-color: #6fdc8c; background: linear-gradient(180deg, #16261ef5, #121a24f5 40%); }
+  .fin-boite.perdu { border-top-color: #ff6b6b; background: linear-gradient(180deg, #2a1618f5, #121a24f5 40%); }
+  .fin-boite h1 { font-size: 34px; letter-spacing: .5px; }
+  .fin-boite { padding-top: 50px; }
+  .tampon { position: absolute; top: 12px; right: 14px; transform: rotate(6deg); font: 800 11px/1 Barlow, sans-serif; text-transform: uppercase; letter-spacing: 2px; padding: 6px 12px; border: 3px solid; border-radius: 4px; opacity: .8; animation: tampon .45s cubic-bezier(.3,1.6,.5,1) .35s both; }
+  .gagne .tampon { color: #6fdc8c; } .perdu .tampon { color: #ff6b6b; }
+  @keyframes tampon { from { opacity: 0; transform: rotate(6deg) scale(2.4); } }
+  .ligne-fin { animation: m-ligne .35s ease-out both; animation-delay: calc(var(--i) * 90ms + 250ms); }
+  @keyframes m-ligne { from { opacity: 0; transform: translateX(-10px); } }
+  .etoiles span { display: inline-block; }
+  .etoiles span.on { animation: etoile .5s cubic-bezier(.3,1.8,.5,1) both; animation-delay: calc(var(--i) * 260ms + var(--t0, 1.9s)); }
+  @keyframes etoile { 0% { transform: scale(0) rotate(-90deg); color: #3a4554; text-shadow: none; } 60% { transform: scale(1.35) rotate(8deg); } }
+  #score-fin { font-variant-numeric: tabular-nums; font-size: 20px; }
+  .record { display: inline-block; margin-left: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #12100a; background: var(--or); border-radius: 3px; padding: 2px 6px; animation: etoile .5s cubic-bezier(.3,1.8,.5,1) 2.6s both; }
+  .fin-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; } .fin-actions .gros { margin-top: 14px; }
+  .gros.secondaire { background: #1b2430; border-color: var(--bord); } .gros.secondaire:hover { background: #243041 !important; }
+  .gros { transition: background .15s, transform .15s; } .gros:hover:not(:disabled) { transform: translateY(-1px); }
+  @media (prefers-reduced-motion: reduce) { .modal, .modal .brief, .modal .boite, .modal .fin-boite, .tampon, .ligne-fin, .etoiles span.on, .record { animation: none !important; } }
+  /* écran de chargement : titre de l'opération, progression réelle des modèles, conseil */
+  #chargement { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; color: var(--doux); background: radial-gradient(ellipse at 50% 40%, #1a2533, #070a0e); transition: opacity .6s; }
+  #chargement .ch { width: min(560px, 80%); text-align: left; }
+  #chargement .sur { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
+  #chargement h2 { margin: 4px 0 18px; font-size: 34px; color: var(--or); letter-spacing: .5px; }
+  #chargement .barre { height: 4px; background: #ffffff14; border-radius: 2px; overflow: hidden; }
+  #chargement .barre i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #f2c14e, #ffe08a); box-shadow: 0 0 12px #f2c14e; transition: width .25s; }
+  #chargement .etape { margin-top: 8px; font: 12px monospace; display: flex; justify-content: space-between; }
+  #chargement .conseil { margin-top: 34px; padding-left: 12px; border-left: 3px solid #f2c14e66; font-size: 14px; color: #c3cfdc; min-height: 40px; transition: opacity .4s; }
+  #chargement .gyro { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, transparent, #ff2a3a, transparent 50%, #2a6bff, transparent); background-size: 200% 100%; animation: balaye 1.2s linear infinite; opacity: .7; }
+  @keyframes balaye { to { background-position: -200% 0; } }
+  #chargement.parti { opacity: 0; pointer-events: none; }
+  /* cinématique d'arrivée : bandes noires, carton-titre, radio ; le reste de l'interface s'efface */
+  #mission.cinematique .hud, #mission.cinematique #messages, #mission.cinematique #etiquettes { opacity: 0; pointer-events: none; }
+  #mission .hud, #mission #messages, #mission #etiquettes { transition: opacity .6s; }
+  .intro { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+  .intro .bande { position: absolute; left: 0; right: 0; height: 0; background: #000; transition: height .8s cubic-bezier(.2, .8, .2, 1); }
+  .intro .haut { top: 0; } .intro .bas { bottom: 0; }
+  .intro.ouvert .bande { height: 11%; }
+  .intro .carton { position: absolute; left: 4%; bottom: 13.5%; max-width: 60%; opacity: 0; transform: translateY(10px); transition: opacity .8s .5s, transform .8s .5s; text-shadow: 0 2px 10px #000, 0 0 30px #0008; }
+  .intro .carton .lieu, .intro .carton .op { transition: opacity .8s, transform .8s; }
+  .intro.titre-parti .carton .lieu, .intro.titre-parti .carton .op { opacity: 0; transform: translateY(-6px); }
+  .intro.ouvert .carton { opacity: 1; transform: none; }
+  .intro .lieu { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #c3cfdc; }
+  .intro .op { font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; color: var(--or); letter-spacing: .5px; }
+  .intro .radio { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; font: 14px/1.3 monospace; color: #9fe6a8; }
+  .intro .radio div { animation: entre .3s ease-out; } .intro .radio div::before { content: '◉ '; color: #e63946; }
+  .intro .passer { position: absolute; right: 2%; bottom: 3.5%; font-size: 12px; color: #8fa1b5; opacity: 0; transition: opacity .5s 1.2s; }
+  .intro.ouvert .passer { opacity: 1; }
+  .intro.ferme .bande { height: 0; } .intro.ferme .carton, .intro.ferme .passer { opacity: 0; transition-delay: 0s; }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="equipe"></aside>
+  <main id="mission">
+    <div id="chargement"><div class="gyro"></div><div class="ch"><div class="sur" id="ch-lieu"></div><h2 id="ch-titre">Chargement de la mission…</h2>
+      <div class="barre"><i id="ch-barre"></i></div><div class="etape"><span id="ch-etape">Préparation du dispositif…</span><span id="ch-pct">0 %</span></div>
+      <div class="conseil" id="ch-conseil"></div></div></div>
+    <div id="vignette"></div>
+    <div id="etiquettes"></div>
+    <div id="haut-g" class="hud"><button id="btn-menu" title="Menu (Échap)">☰</button><b id="titre-mission">Opération</b><span id="chrono">0:00</span></div>
+    <div id="pause" class="hud" hidden>PAUSE — donnez vos ordres, puis Espace</div>
+    <div id="objectifs" class="hud"></div>
+    <div id="messages"></div>
+    <div id="barre" class="hud"></div>
+    <div id="minicarte" class="hud" title="Mini-carte (M) : cliquez pour y envoyer la caméra"><canvas></canvas><span class="nord">N</span><span class="vitesse"></span></div>
+  </main>
+</div>
+<div id="menu" hidden></div>
+<div id="infobulle" hidden></div>
+<div id="modal" class="modal" hidden></div>
+<script type="module">
+import { Scene3D } from './jeu/scene3d.js';
+import { Jeu } from './jeu/jeu.js';
+import { Hud } from './jeu/hud.js';
+import { MISSIONS, CONSEILS } from './jeu/missions.js';
+import { installerInterface } from './jeu/interface.js';
+import * as THREE from 'three';
+installerInterface();
+
+const erreur = e => { console.error(e); const z = document.querySelector('#chargement') || document.querySelector('#mission').appendChild(Object.assign(document.createElement('div'), { id: 'chargement' })); z.textContent = 'Erreur de chargement : ' + (e.message || e) + (location.protocol === 'file:' ? ' — lancez le jeu avec lancer_mission.bat (serveur local).' : ''); };
+try {
+  // mode campagne (#campagne) : l'équipe et la mission sont choisies au commissariat ; sinon #m=<mission>
+  let campagne = null;
+  if (location.hash === '#campagne' || new URLSearchParams(location.search).has('campagne')) try { campagne = JSON.parse(localStorage.getItem('campagne_mission') || 'null'); } catch { /* stockage indisponible */ }
+  const idMission = campagne?.mission || (location.hash.match(/m=([a-z_]+)/) || [])[1];
+  const mis = MISSIONS[idMission] || MISSIONS.banque;
+  document.title = `Unité d'intervention : ${mis.titre}`;
+  document.querySelector('#titre-mission').textContent = mis.titre;
+  // écran de chargement : progression réelle (fichiers chargés) et conseils qui défilent
+  document.querySelector('#ch-lieu').textContent = mis.lieu || ''; document.querySelector('#ch-titre').textContent = mis.titre;
+  const ETAPES = ['Préparation du dispositif…', 'Reconnaissance des lieux…', 'Briefing des équipes…', 'Mise en place du périmètre…', 'Équipement chargé dans le fourgon…'];
+  THREE.DefaultLoadingManager.onProgress = (url, n, total) => {
+    const k = total ? n / total : 0, b = document.querySelector('#ch-barre'); if (!b) return;
+    b.style.width = Math.round(k * 100) + '%'; document.querySelector('#ch-pct').textContent = Math.round(k * 100) + ' %';
+    document.querySelector('#ch-etape').textContent = ETAPES[Math.min(ETAPES.length - 1, Math.floor(k * ETAPES.length))];
+  };
+  const conseils = [...CONSEILS].sort(() => Math.random() - .5); let ic = 0;
+  const montrerConseil = () => { const c = document.querySelector('#ch-conseil'); if (!c) return clearInterval(tc); c.style.opacity = 0; setTimeout(() => { c.textContent = 'Conseil : ' + conseils[ic++ % conseils.length]; c.style.opacity = 1; }, 400); };
+  const tc = setInterval(montrerConseil, 4200); montrerConseil();
+  const [index, carte] = await Promise.all(['assets3d/index.json', mis.donnees].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); })));
+  const hud = new Hud(index, mis);
+  const s3d = new Scene3D(document.querySelector('#mission'));
+  s3d.canvas.style.position = 'absolute'; s3d.canvas.style.inset = '0';
+  document.querySelector('#mission').prepend(s3d.canvas);
+  const jeu = new Jeu(s3d, hud, index, carte, mis); hud.jeu = jeu;
+  window.jeu = jeu; // pour déboguer depuis la console
+  let derniere = performance.now();
+  const boucle = t => { const dt = Math.min(.1, (t - derniere) / 1000); derniere = t; jeu.maj(dt); requestAnimationFrame(boucle); };
+  requestAnimationFrame(boucle);
+  if (!campagne) hud.briefing(ids => jeu.demarrer(ids).catch(erreur));
+  s3d.cam.x = carte.largeur * .6; s3d.cam.z = carte.hauteur * .6; s3d.cam.dist = 40;
+  await jeu.chargerCarte();
+  await new Promise(r => setTimeout(r, Math.max(0, 1600 - performance.now()))); // l'écran de chargement reste lisible même sur un PC rapide
+  { const ch = document.querySelector('#chargement'); ch.classList.add('parti'); ch.id = ''; setTimeout(() => ch.remove(), 700); }
+  hud.prete();
+  if (campagne) jeu.demarrer(campagne.equipe.map(m => m.id), campagne.equipe, campagne.reglages || {}).catch(erreur);
+} catch (e) { erreur(e); }
+</script>
+</body>
+</html>

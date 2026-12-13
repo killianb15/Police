@@ -1,0 +1,593 @@
+{
+  "id": "entrepot",
+  "nom": "Entrepôt 14 — port autonome",
+  "tailleTuile": 64,
+  "largeur": 34,
+  "hauteur": 23,
+  "note": "Coordonnées des objets et apparitions en tuiles (centre). rot en degrés (0 = vers la droite). Généré par tools/cartes/entrepot.mjs.",
+  "grille": [
+    "...........................QQQQQQQ",
+    ".WWWWGGWWWWWGGWWWWWWWWWWWWWQQQQQQQ",
+    ".WHHHHHHHHHHHHHHHHWLLLLLLLWQQQQQQQ",
+    ".WHHHHHHHHHHHHHHHHWLLLLLLLWQQQQQQQ",
+    ".WHHHHHHHHHHHHHHHHWLLLLLLLWQQQQQQQ",
+    ".WHHHHHHHHHHHHHHHHWLLLLLLLWQQQQQQQ",
+    ".WHHHHHHHHHHHHHHHHWWWWXWWWWQQQQQQQ",
+    ".WHHHHHHHHHHHHHHHHDSSSSSSSBQQQQQQQ",
+    ".WHHHHHHHHHHHHHHHHWWDWWWDWWQQQQQQQ",
+    ".BHHHHHHHHHHHHHHHHWTTTWOOOWQQQQQQQ",
+    ".WHHHHHHHHHHHHHHHHWTTTWOOOGQQQQQQQ",
+    ".WHHHHHHHHHHHHHHHHWTTTWOOOWQQQQQQQ",
+    ".WHHHHHHHHHHHHHHHHDTTTWOOOWQQQQQQQ",
+    ".WHHHHHHHHHHHHHHHHWTTTWOOOGQQQQQQQ",
+    ".WHHHHHHHHHHHHHHHHWTTTWOOOWQQQQQQQ",
+    ".WHHHHHHHHHHHHHHHHWTTTWOOOWQQQQQQQ",
+    ".WWGGWBWGGWDWWGGWWWWWWWWEWWQQQQQQQ",
+    "...........................QQQQQQQ",
+    "...........................QQQQQQQ",
+    "==================================",
+    "==================================",
+    "----------------------------------",
+    "=================================="
+  ],
+  "legende": {
+    ".": {
+      "tuile": "sol_trottoir",
+      "solide": false
+    },
+    "=": {
+      "tuile": "sol_asphalte",
+      "solide": false
+    },
+    "-": {
+      "tuile": "sol_asphalte_ligne",
+      "solide": false
+    },
+    "Q": {
+      "tuile": "sol_quai",
+      "solide": false
+    },
+    "H": {
+      "tuile": "sol_beton",
+      "solide": false,
+      "zone": "Hangar"
+    },
+    "L": {
+      "tuile": "sol_labo",
+      "solide": false,
+      "zone": "Laboratoire"
+    },
+    "S": {
+      "tuile": "sol_beton",
+      "solide": false,
+      "zone": "Couloir"
+    },
+    "T": {
+      "tuile": "sol_carrelage",
+      "solide": false,
+      "zone": "Vestiaires"
+    },
+    "O": {
+      "tuile": "sol_bois",
+      "solide": false,
+      "zone": "Bureaux"
+    },
+    "W": {
+      "tuile": "mur_*",
+      "solide": true,
+      "bloqueVue": true
+    },
+    "G": {
+      "tuile": "fenetre",
+      "solide": true,
+      "bloqueVue": false,
+      "cassable": true
+    },
+    "D": {
+      "tuile": "porte_fermee",
+      "porte": true
+    },
+    "E": {
+      "tuile": "entree_vitree",
+      "porte": true,
+      "bloqueVue": false
+    },
+    "X": {
+      "tuile": "porte_blindee",
+      "porte": true,
+      "verrouillee": true
+    },
+    "B": {
+      "tuile": "porte_service",
+      "porte": true,
+      "verrouillee": true
+    }
+  },
+  "objets": [
+    {
+      "type": "rayonnage",
+      "x": 4,
+      "y": 3.2,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "rayonnage",
+      "x": 4,
+      "y": 6.6,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "rayonnage",
+      "x": 6.1,
+      "y": 3.2,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "rayonnage",
+      "x": 6.1,
+      "y": 6.6,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "rayonnage",
+      "x": 11.2,
+      "y": 3.2,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "rayonnage",
+      "x": 11.2,
+      "y": 6.6,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "rayonnage",
+      "x": 13.3,
+      "y": 3.2,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "rayonnage",
+      "x": 13.3,
+      "y": 6.6,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "palette_caisses",
+      "x": 16.4,
+      "y": 3.2,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "caisse",
+      "x": 16.6,
+      "y": 5.4,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "caisse",
+      "x": 2.8,
+      "y": 9.2,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "caisse",
+      "x": 3.6,
+      "y": 9.4,
+      "rot": 12,
+      "couverture": "basse"
+    },
+    {
+      "type": "palette_caisses",
+      "x": 8.6,
+      "y": 10.2,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "caisse",
+      "x": 9.8,
+      "y": 10.6,
+      "rot": -8,
+      "couverture": "basse"
+    },
+    {
+      "type": "chariot_elevateur",
+      "x": 13.2,
+      "y": 10.4,
+      "rot": 180,
+      "couverture": "haute"
+    },
+    {
+      "type": "fourgon_braqueurs",
+      "x": 5,
+      "y": 13.6,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "caisse",
+      "x": 9,
+      "y": 14.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "futs",
+      "x": 16.4,
+      "y": 14.4,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "palette_caisses",
+      "x": 14.2,
+      "y": 14.3,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "extincteur",
+      "x": 17.6,
+      "y": 9,
+      "rot": 0
+    },
+    {
+      "type": "extincteur",
+      "x": 2.4,
+      "y": 2.4,
+      "rot": 0
+    },
+    {
+      "type": "table_labo",
+      "x": 20.6,
+      "y": 3.3,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "table_labo",
+      "x": 23.6,
+      "y": 3.3,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "futs",
+      "x": 25,
+      "y": 5,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "etagere",
+      "x": 20.2,
+      "y": 2.25,
+      "rot": 0
+    },
+    {
+      "type": "vestiaires",
+      "x": 19.3,
+      "y": 10.2,
+      "rot": 90
+    },
+    {
+      "type": "banc",
+      "x": 21.3,
+      "y": 12,
+      "rot": 90,
+      "couverture": "basse"
+    },
+    {
+      "type": "vestiaires",
+      "x": 19.3,
+      "y": 14.4,
+      "rot": 90
+    },
+    {
+      "type": "bureau",
+      "x": 24.5,
+      "y": 11,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "chaise",
+      "x": 24.5,
+      "y": 11.9,
+      "rot": -90
+    },
+    {
+      "type": "armoire_classeur",
+      "x": 25.5,
+      "y": 13.2,
+      "rot": 90,
+      "couverture": "basse"
+    },
+    {
+      "type": "plante",
+      "x": 23.4,
+      "y": 15.4,
+      "rot": 0
+    },
+    {
+      "type": "conteneur_rouge",
+      "x": 31,
+      "y": 4.2,
+      "rot": 90,
+      "couverture": "haute"
+    },
+    {
+      "type": "conteneur_bleu",
+      "x": 31.2,
+      "y": 11.6,
+      "rot": 90,
+      "couverture": "haute"
+    },
+    {
+      "type": "caisse",
+      "x": 28.6,
+      "y": 14,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "futs",
+      "x": 28.4,
+      "y": 2.4,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "voiture_police",
+      "x": 4.5,
+      "y": 19.3,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "voiture_police",
+      "x": 16.5,
+      "y": 19.2,
+      "rot": -8,
+      "couverture": "haute"
+    },
+    {
+      "type": "fourgon_swat",
+      "x": 24,
+      "y": 19.3,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "barriere",
+      "x": 6,
+      "y": 17.7,
+      "rot": 0
+    },
+    {
+      "type": "barriere",
+      "x": 16.5,
+      "y": 17.7,
+      "rot": 0
+    },
+    {
+      "type": "cone",
+      "x": 20,
+      "y": 17.8,
+      "rot": 0
+    },
+    {
+      "type": "cone",
+      "x": 20.8,
+      "y": 17.8,
+      "rot": 0
+    },
+    {
+      "type": "lampadaire",
+      "x": 1.5,
+      "y": 17.6,
+      "rot": 0
+    },
+    {
+      "type": "lampadaire",
+      "x": 13.5,
+      "y": 17.6,
+      "rot": 0
+    },
+    {
+      "type": "lampadaire",
+      "x": 27,
+      "y": 17.6,
+      "rot": 0
+    }
+  ],
+  "apparitions": {
+    "police": [
+      {
+        "id": "chef",
+        "x": 8.5,
+        "y": 18.2,
+        "rot": -90
+      },
+      {
+        "id": "assaut",
+        "x": 9.5,
+        "y": 18.2,
+        "rot": -90
+      },
+      {
+        "id": "tireur_elite",
+        "x": 10.5,
+        "y": 18.2,
+        "rot": -90
+      },
+      {
+        "id": "bouclier",
+        "x": 11.5,
+        "y": 18.2,
+        "rot": -90
+      },
+      {
+        "id": "medecin",
+        "x": 9,
+        "y": 18.9,
+        "rot": -90
+      },
+      {
+        "id": "technicien",
+        "x": 10,
+        "y": 18.9,
+        "rot": -90
+      },
+      {
+        "id": "negociateur",
+        "x": 11,
+        "y": 18.9,
+        "rot": -90
+      },
+      {
+        "id": "maitre_chien",
+        "x": 12,
+        "y": 18.9,
+        "rot": -90
+      }
+    ],
+    "ennemis": [
+      {
+        "id": "braqueur_pistolet",
+        "x": 11.5,
+        "y": 13.2,
+        "rot": 90,
+        "nom": "Guetteur"
+      },
+      {
+        "id": "braqueur_fusil",
+        "x": 8.6,
+        "y": 5,
+        "rot": 0,
+        "nom": "Trafiquant au fusil",
+        "patrouille": [
+          [
+            8.6,
+            2.6
+          ],
+          [
+            8.6,
+            8.6
+          ],
+          [
+            16.4,
+            8.4
+          ],
+          [
+            8.6,
+            8.6
+          ]
+        ]
+      },
+      {
+        "id": "braqueur_pompe",
+        "x": 20.6,
+        "y": 13.4,
+        "rot": -90,
+        "nom": "Trafiquant au fusil à pompe"
+      },
+      {
+        "id": "tireur_ennemi",
+        "x": 15.4,
+        "y": 5,
+        "rot": 180,
+        "nom": "Tireur des rayonnages"
+      },
+      {
+        "id": "mitrailleur",
+        "x": 23.4,
+        "y": 4.6,
+        "rot": 90,
+        "nom": "Garde du laboratoire"
+      },
+      {
+        "id": "chef_gang",
+        "x": 23.7,
+        "y": 13.4,
+        "rot": -90,
+        "nom": "Le Baron"
+      },
+      {
+        "id": "braqueur_pistolet",
+        "x": 29.2,
+        "y": 9,
+        "rot": 180,
+        "nom": "Sentinelle de la cour"
+      }
+    ],
+    "civils": [
+      {
+        "id": "otage",
+        "x": 15.6,
+        "y": 12.4,
+        "rot": 180,
+        "nom": "Docker"
+      },
+      {
+        "id": "otage",
+        "x": 16.4,
+        "y": 12.9,
+        "rot": 180,
+        "nom": "Docker"
+      },
+      {
+        "id": "employe",
+        "x": 21.6,
+        "y": 4.6,
+        "rot": -90,
+        "nom": "Chimiste forcé"
+      },
+      {
+        "id": "vigile",
+        "x": 24.8,
+        "y": 14.6,
+        "rot": 180,
+        "nom": "Gardien de nuit"
+      },
+      {
+        "id": "employe",
+        "x": 20.2,
+        "y": 15,
+        "rot": -90,
+        "nom": "Contremaître",
+        "code": true
+      }
+    ]
+  },
+  "objectifs": [
+    {
+      "type": "sauver_otages",
+      "texte": "Libérer les otages"
+    },
+    {
+      "type": "arreter",
+      "cible": "chef_gang",
+      "texte": "Arrêter le Baron"
+    },
+    {
+      "type": "securiser",
+      "zone": "Laboratoire",
+      "x": 22.5,
+      "y": 3.5,
+      "texte": "Sécuriser le laboratoire"
+    }
+  ]
+}

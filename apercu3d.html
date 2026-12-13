@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unité d'intervention : modèles 3D</title>
+<style>
+  [hidden] { display: none !important; }
+  :root { --bg:#0f141c; --panel:#161e2a; --line:#273244; --txt:#e6ebf2; --mut:#8c98a9; --acc:#f2c14e; }
+  * { box-sizing:border-box; min-width:0; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--txt); font:15px/1.45 system-ui,"Segoe UI",sans-serif; overflow:hidden; }
+  #app { display:grid; grid-template-columns:300px 1fr; height:100%; }
+  aside { background:var(--panel); border-right:1px solid var(--line); display:flex; flex-direction:column; overflow:hidden; }
+  aside header { padding:16px 16px 10px; }
+  aside h1 { font-size:18px; margin:0 0 2px; }
+  aside p { margin:0; color:var(--mut); font-size:13px; }
+  #recherche { margin:10px 16px; padding:9px 12px; border-radius:8px; border:1px solid var(--line); background:#0f141c; color:var(--txt); font-size:15px; }
+  #liste { overflow-y:auto; padding:0 10px 16px; }
+  #liste h2 { font-size:12.5px; color:var(--mut); font-weight:600; margin:14px 6px 6px; }
+  .it { display:flex; gap:10px; align-items:center; padding:5px 6px; border-radius:8px; cursor:pointer; border:1px solid transparent; width:100%; background:none; color:inherit; text-align:left; font:inherit; }
+  .it:hover { background:#1d2737; }
+  .it.on { border-color:var(--acc); background:#222c3d; }
+  .it img { width:44px; height:44px; border-radius:6px; background:#d9dee5; flex:none; object-fit:contain; }
+  .it span { font-size:14px; }
+  .it small { display:block; color:var(--mut); font-size:12px; }
+  main { position:relative; }
+  canvas { display:block; width:100%; height:100%; }
+  #barre { position:absolute; top:12px; left:12px; right:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; pointer-events:none; }
+  #barre > * { pointer-events:auto; }
+  #titre { font-weight:700; font-size:18px; text-shadow:0 1px 3px #000; margin-right:auto; }
+  .btn { background:rgba(22,30,42,.92); color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font:inherit; font-size:14px; cursor:pointer; min-height:38px; }
+  .btn:hover { border-color:#4a5a73; }
+  .btn.on { background:var(--acc); color:#1a1a1a; border-color:var(--acc); }
+  .btn:focus-visible, .it:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  #anims { position:absolute; left:12px; right:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap; }
+  #info { position:absolute; right:12px; top:62px; max-width:320px; background:rgba(22,30,42,.92); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:13px; color:var(--mut); }
+  #info b { color:var(--txt); }
+  #info:empty { display:none; }
+  #chargement { position:absolute; inset:0; display:grid; place-items:center; color:var(--mut); pointer-events:none; }
+  @media (max-width:760px) { #app { grid-template-columns:1fr; grid-template-rows:40% 60%; } aside { order:2; border-right:0; border-top:1px solid var(--line); } }
+</style>
+<script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js", "three/addons/": "./lib/three/addons/" } }</script>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <header><a href="menu.html" style="color:#f2c14e;text-decoration:none;font-size:13px">← Menu principal</a><h1>Modèles 3D</h1><p>Low-poly, format GLB. Clic-glisser pour tourner, molette pour zoomer.</p></header>
+    <input id="recherche" type="search" placeholder="Rechercher un modèle…" aria-label="Rechercher un modèle">
+    <div id="liste"></div>
+  </aside>
+  <main>
+    <canvas id="vue"></canvas>
+    <div id="barre"><div id="titre"></div><span id="outils"></span><button class="btn" id="camJeu" title="Caméra inclinée vue de haut, comme dans le jeu">Vue de jeu</button></div>
+    <div id="info"></div>
+    <div id="anims"></div>
+    <div id="chargement">Chargement…</div>
+  </main>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { texturer } from './jeu/matieres.js';
+{
+const $ = s => document.querySelector(s);
+const NOMS_ANIM = { repos: 'Repos', marche: 'Marche', course: 'Course', viser: 'Viser', tir: 'Tir', marche_visee: 'Marche en visant', enfoncer: 'Enfoncer une porte', lancer: 'Lancer', interagir: 'Interagir (fouiller, soigner, menotter)', etourdi: 'Étourdi', aterre: 'À terre', reddition: 'Reddition', menotte: 'Menotté', panique: 'Panique', attaque: 'Attaque' };
+const CATS = [['personnages', 'Personnages'], ['armes', 'Armes'], ['equipements', 'Équipement'], ['objets', 'Objets et véhicules'], ['cartes', 'Cartes']];
+
+const canvas = $('#vue');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#1a222e');
+const camera = new THREE.PerspectiveCamera(40, 1, .05, 300);
+const controles = new OrbitControls(camera, canvas); controles.enableDamping = true;
+scene.add(new THREE.HemisphereLight('#dfe8ff', '#3a3226', 1.6));
+const soleil = new THREE.DirectionalLight('#fff4e0', 2.2); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); scene.add(soleil, soleil.target);
+const sol = new THREE.Mesh(new THREE.CircleGeometry(6, 48).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#2a3442', roughness: 1 })); sol.receiveShadow = true; scene.add(sol);
+const grille = new THREE.GridHelper(12, 12 / 1.25 * 1, '#3c4a5e', '#2f3b4c'); grille.position.y = .002; scene.add(grille);
+
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); const cache = new Map();
+const charger = url => { if (!cache.has(url)) cache.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer(); })); return cache.get(url).then(buf => new Promise((ok, ko) => loader.parse(buf.slice(0), '', ok, ko))); };
+const ombres = o => o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; if (m.material.transparent) m.castShadow = false; } });
+
+let index, carteData, courant = null, mixers = [], actionCourante = null, vueJeu = false, enCours = 0;
+const horloge = new THREE.Clock();
+
+function cadrer(obj, jeu) {
+  const b = new THREE.Box3().setFromObject(obj), c = b.getCenter(new THREE.Vector3()), t = b.getSize(new THREE.Vector3());
+  const r = Math.max(t.x, t.y * 1.1, t.z) * .5 + .2;
+  const d = r / Math.sin(camera.fov * Math.PI / 360) * 1.1;
+  controles.target.copy(c);
+  if (jeu) camera.position.set(c.x, c.y + d * .9, c.z + d * .45); else camera.position.set(c.x + d * .55, c.y + d * .3, c.z + d * .8);
+  camera.near = d / 100; camera.far = d * 10; camera.updateProjectionMatrix();
+  soleil.position.set(c.x + r * 2, c.y + r * 4, c.z + r * 1.5); soleil.target.position.copy(c);
+  const s = soleil.shadow.camera; s.left = s.bottom = -r * 1.6; s.right = s.top = r * 1.6; s.near = .1; s.far = r * 10; s.updateProjectionMatrix();
+}
+
+function vider() { if (courant) scene.remove(courant); courant = null; mixers = []; actionCourante = null; $('#anims').innerHTML = ''; $('#outils').innerHTML = ''; $('#info').innerHTML = ''; }
+
+function boutonsAnim(gltf, mixer) {
+  const zone = $('#anims');
+  gltf.animations.forEach((clip, i) => {
+    const b = document.createElement('button'); b.className = 'btn'; b.textContent = NOMS_ANIM[clip.name] || clip.name;
+    b.onclick = () => {
+      const nouvelle = mixer.clipAction(clip);
+      const boucle = !['aterre', 'reddition', 'menotte', 'enfoncer', 'lancer'].includes(clip.name);
+      nouvelle.reset(); nouvelle.setLoop(boucle ? THREE.LoopRepeat : THREE.LoopOnce); nouvelle.clampWhenFinished = true;
+      if (actionCourante && actionCourante !== nouvelle) nouvelle.crossFadeFrom(actionCourante, .25, false);
+      nouvelle.play(); actionCourante = nouvelle;
+      [...zone.children].forEach(x => x.classList.toggle('on', x === b));
+    };
+    zone.append(b); if (clip.name === 'repos') b.click();
+  });
+}
+
+async function afficher(cat, id, el) {
+  const n = ++enCours; vider(); $('#chargement').style.display = 'grid';
+  document.querySelectorAll('.it').forEach(x => x.classList.toggle('on', x === el));
+  const it = index[cat][id];
+  $('#titre').textContent = it.nom;
+  sol.visible = grille.visible = cat !== 'cartes';
+  try {
+    if (cat === 'cartes') await afficherCarte(it, n);
+    else {
+      const g = await charger(it.fichier); if (n !== enCours) return;
+      courant = texturer(g.scene); ombres(courant); scene.add(courant);
+      if (g.animations.length) { const m = new THREE.AnimationMixer(courant); mixers.push(m); boutonsAnim(g, m); }
+      cadrer(courant, vueJeu);
+      const info = [];
+      if (it.arme) info.push(`Arme : <b>${index.armes[it.arme]?.nom || it.arme}</b>`);
+      if (it.animations) info.push(`${it.animations.length} animations intégrées au GLB`);
+      info.push(`<code>${it.fichier}</code>`);
+      $('#info').innerHTML = info.join('<br>');
+    }
+  } catch (e) { $('#info').textContent = 'Erreur de chargement : ' + e.message; }
+  if (n === enCours) $('#chargement').style.display = 'none';
+}
+
+async function afficherCarte(it, n) {
+  const g = await charger(it.fichier); if (n !== enCours) return;
+  courant = new THREE.Group(); courant.add(texturer(g.scene)); ombres(g.scene); scene.add(courant);
+  const portes = []; g.scene.getObjectByName('portes').children.forEach(p => portes.push({ p, ferme: p.rotation.y }));
+  let ouvertes = false;
+  const bp = document.createElement('button'); bp.className = 'btn'; bp.textContent = 'Ouvrir les portes';
+  bp.onclick = () => { ouvertes = !ouvertes; bp.classList.toggle('on', ouvertes); bp.textContent = ouvertes ? 'Fermer les portes' : 'Ouvrir les portes'; portes.forEach(o => o.cible = o.ferme + (ouvertes ? -1.5 : 0)); };
+  const be = document.createElement('button'); be.className = 'btn on'; be.textContent = 'Unités';
+  const unites = new THREE.Group(); courant.add(unites);
+  be.onclick = () => { unites.visible = !unites.visible; be.classList.toggle('on', unites.visible); };
+  $('#outils').append(bp, be);
+  courant.userData.maj = dt => portes.forEach(o => { if (o.cible !== undefined) o.p.rotation.y += (o.cible - o.p.rotation.y) * Math.min(1, dt * 5); });
+  cadrer(g.scene, true);
+  const M = it.metresParTuile;
+  const poser = async (id, camp, s, anim) => {
+    const fichier = index.personnages[id]?.fichier; if (!fichier) return;
+    const p = await charger(fichier); if (n !== enCours) return;
+    const o = p.scene; ombres(o);
+    const a = s.rot * Math.PI / 180; o.position.set(s.x * M, 0, s.y * M); o.rotation.y = Math.atan2(Math.cos(a), Math.sin(a));
+    unites.add(o);
+    const m = new THREE.AnimationMixer(o); mixers.push(m);
+    const clip = p.animations.find(c => c.name === anim) || p.animations[0];
+    const act = m.clipAction(clip); act.time = Math.random() * clip.duration; act.play();
+  };
+  const sp = carteData.apparitions;
+  await Promise.all([
+    ...sp.police.map(s => poser(s.id, 'police', s, 'repos')),
+    poser('chien_k9', 'police', { x: sp.police[7].x + .6, y: sp.police[7].y + .5, rot: -90 }, 'repos'),
+    ...sp.ennemis.map(s => poser(s.id, 'ennemis', s, s.id === 'braqueur_fusil' ? 'marche' : 'viser')),
+    ...sp.civils.map(s => poser(s.id, 'civils', s, 'panique')),
+  ]);
+  $('#info').innerHTML = `La carte contient les portes comme nœuds séparés (<code>porte_X_Y</code>), qui pivotent pour s'ouvrir. Les unités sont placées aux positions de départ de <code>banque.json</code>.`;
+}
+
+function liste(filtre = '') {
+  const L = $('#liste'); L.innerHTML = ''; const f = filtre.trim().toLowerCase();
+  for (const [cat, titre] of CATS) {
+    const items = Object.entries(index[cat]).filter(([id, it]) => !f || it.nom.toLowerCase().includes(f) || id.includes(f));
+    if (!items.length) continue;
+    const h = document.createElement('h2'); h.textContent = titre; L.append(h);
+    for (const [id, it] of items) {
+      const b = document.createElement('button'); b.className = 'it';
+      const img = document.createElement('img'); img.src = it.miniature; img.alt = '';
+      const sp = document.createElement('span'); sp.textContent = it.nom;
+      const sm = document.createElement('small'); sm.textContent = it.camp || it.categorie || (it.animations ? '' : id); sp.append(sm);
+      b.append(img, sp); b.onclick = () => afficher(cat, id, b); L.append(b);
+    }
+  }
+}
+
+$('#camJeu').onclick = () => { vueJeu = !vueJeu; $('#camJeu').classList.toggle('on', vueJeu); if (courant) cadrer(courant, vueJeu); };
+$('#recherche').oninput = e => liste(e.target.value);
+
+function taille() { const r = canvas.parentElement.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+new ResizeObserver(taille).observe(canvas.parentElement);
+renderer.setAnimationLoop(() => { const dt = Math.min(horloge.getDelta(), .1); mixers.forEach(m => m.update(dt)); if (courant?.userData.maj) courant.userData.maj(dt); controles.update(); renderer.render(scene, camera); });
+
+try {
+  [index, carteData] = await Promise.all([fetch('assets3d/index.json').then(r => r.json()), fetch('assets/cartes/banque/banque.json').then(r => r.json())]);
+  liste();
+  const premier = document.querySelector('.it'); if (premier) premier.click();
+} catch (e) {
+  $('#chargement').textContent = "Impossible de charger les modèles. Lancez la page avec lancer_apercu3d.bat (serveur local).";
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,739 @@
+{
+  "nom": "Braquage à la Banque Centrale",
+  "tailleTuile": 64,
+  "largeur": 32,
+  "hauteur": 22,
+  "note": "Coordonnées des objets et apparitions en tuiles (centre). rot en degrés (0 = vers la droite).",
+  "grille": [
+    "................................",
+    ".WWWWWWWWWWWWWWWWWWWWWBWWWWWWWW.",
+    ".WCCCCCCCCCCCCCCCCCCWSSWVVVVVVW.",
+    ".WCCCCCCCCCCCCCCCCCCWSSWVVVVVVW.",
+    ".WCCCCCCCCCCCCCCCCCCDSSXVVVVVVW.",
+    ".WCCCCCCCCCCCCCCCCCCWSSWVVVVVVW.",
+    ".WCCCCCCCCCCCCCCCCCCWSSWVVVVVVW.",
+    ".WKKKKKKKKKKKKKKKKgKWSSWWWWWWWW.",
+    ".WMMMMMMMMMMMMMMMMMMWSSWOOOOOOW.",
+    ".WMMMMMMMMMMMMMMMMMMWSSDOOOOOOW.",
+    ".GMMMMMMMMMMMMMMMMMMWSSWOOOOOOW.",
+    ".GMMMMMMMMMMMMMMMMMMWSSWWWWWWWW.",
+    ".GMMMMMMMMMMMMMMMMMMDSSWTTTTTTW.",
+    ".WMMMMMMMMMMMMMMMMMMWSSDTTTTTTW.",
+    ".WMMMMMMMMMMMMMMMMMMWSSWTTTTTTW.",
+    ".WGGGGWWWEEWWGGGGGWWWWWWWWWWWWW.",
+    "................................",
+    "................................",
+    "================================",
+    "================================",
+    "--------------------------------",
+    "================================"
+  ],
+  "legende": {
+    ".": {
+      "tuile": "sol_trottoir",
+      "solide": false
+    },
+    "=": {
+      "tuile": "sol_asphalte",
+      "solide": false
+    },
+    "-": {
+      "tuile": "sol_asphalte_ligne",
+      "solide": false
+    },
+    "M": {
+      "tuile": "sol_marbre",
+      "solide": false,
+      "zone": "Hall"
+    },
+    "C": {
+      "tuile": "sol_moquette",
+      "solide": false,
+      "zone": "Guichets"
+    },
+    "O": {
+      "tuile": "sol_bois",
+      "solide": false,
+      "zone": "Bureau du directeur"
+    },
+    "T": {
+      "tuile": "sol_carrelage",
+      "solide": false,
+      "zone": "Salle de sécurité"
+    },
+    "S": {
+      "tuile": "sol_beton",
+      "solide": false,
+      "zone": "Couloir de service"
+    },
+    "V": {
+      "tuile": "sol_coffre",
+      "solide": false,
+      "zone": "Salle forte"
+    },
+    "W": {
+      "tuile": "mur_*",
+      "solide": true,
+      "bloqueVue": true
+    },
+    "G": {
+      "tuile": "fenetre",
+      "solide": true,
+      "bloqueVue": false,
+      "cassable": true
+    },
+    "D": {
+      "tuile": "porte_fermee",
+      "porte": true
+    },
+    "E": {
+      "tuile": "entree_vitree",
+      "porte": true,
+      "bloqueVue": false
+    },
+    "X": {
+      "tuile": "porte_coffre",
+      "porte": true,
+      "verrouillee": true
+    },
+    "B": {
+      "tuile": "porte_service",
+      "porte": true,
+      "verrouillee": true
+    },
+    "K": {
+      "tuile": "guichet",
+      "solide": true,
+      "bloqueVue": false,
+      "couverture": "haute"
+    },
+    "g": {
+      "tuile": "portillon",
+      "porte": true,
+      "bloqueVue": false
+    }
+  },
+  "objets": [
+    {
+      "rot": 90,
+      "type": "chaise",
+      "x": 4.5,
+      "y": 6.4
+    },
+    {
+      "rot": 0,
+      "type": "poste_guichet",
+      "x": 4.5,
+      "y": 7.45
+    },
+    {
+      "rot": 90,
+      "type": "chaise",
+      "x": 8.5,
+      "y": 6.4
+    },
+    {
+      "rot": 0,
+      "type": "poste_guichet",
+      "x": 8.5,
+      "y": 7.45
+    },
+    {
+      "rot": 90,
+      "type": "chaise",
+      "x": 12.5,
+      "y": 6.4
+    },
+    {
+      "rot": 0,
+      "type": "poste_guichet",
+      "x": 12.5,
+      "y": 7.45
+    },
+    {
+      "rot": 90,
+      "type": "chaise",
+      "x": 16.5,
+      "y": 6.4
+    },
+    {
+      "rot": 0,
+      "type": "poste_guichet",
+      "x": 16.5,
+      "y": 7.45
+    },
+    {
+      "rot": 0,
+      "type": "armoire_classeur",
+      "x": 3.1,
+      "y": 2.25,
+      "couverture": "basse"
+    },
+    {
+      "rot": 0,
+      "type": "armoire_classeur",
+      "x": 3.8,
+      "y": 2.25,
+      "couverture": "basse"
+    },
+    {
+      "rot": 0,
+      "type": "armoire_classeur",
+      "x": 4.5,
+      "y": 2.25,
+      "couverture": "basse"
+    },
+    {
+      "rot": 0,
+      "type": "chariot",
+      "x": 10,
+      "y": 3.6,
+      "couverture": "basse"
+    },
+    {
+      "rot": 0,
+      "type": "sac_argent",
+      "x": 10.9,
+      "y": 3.1
+    },
+    {
+      "rot": 0,
+      "type": "sac_argent",
+      "x": 11.2,
+      "y": 3.8
+    },
+    {
+      "rot": 0,
+      "type": "bureau",
+      "x": 15,
+      "y": 3.4,
+      "couverture": "basse"
+    },
+    {
+      "rot": -90,
+      "type": "chaise",
+      "x": 15,
+      "y": 4.25
+    },
+    {
+      "rot": 0,
+      "type": "plante",
+      "x": 19.4,
+      "y": 2.6
+    },
+    {
+      "rot": 0,
+      "type": "plante",
+      "x": 2.6,
+      "y": 8.7
+    },
+    {
+      "rot": 0,
+      "type": "plante",
+      "x": 19.4,
+      "y": 8.7
+    },
+    {
+      "rot": 0,
+      "type": "plante",
+      "x": 2.6,
+      "y": 14.4
+    },
+    {
+      "rot": 0,
+      "type": "plante",
+      "x": 19.4,
+      "y": 14.4
+    },
+    {
+      "rot": 0,
+      "type": "pilier",
+      "x": 6.5,
+      "y": 11.5,
+      "couverture": "haute"
+    },
+    {
+      "rot": 0,
+      "type": "pilier",
+      "x": 14.5,
+      "y": 11.5,
+      "couverture": "haute"
+    },
+    {
+      "rot": 90,
+      "type": "banc",
+      "x": 2.55,
+      "y": 11.5,
+      "couverture": "basse"
+    },
+    {
+      "rot": 0,
+      "type": "cordon",
+      "x": 8.5,
+      "y": 9.1
+    },
+    {
+      "rot": 0,
+      "type": "cordon",
+      "x": 11.5,
+      "y": 9.1
+    },
+    {
+      "rot": 0,
+      "type": "distributeur",
+      "x": 4.6,
+      "y": 14.6,
+      "couverture": "haute"
+    },
+    {
+      "rot": 0,
+      "type": "distributeur",
+      "x": 5.5,
+      "y": 14.6,
+      "couverture": "haute"
+    },
+    {
+      "rot": 0,
+      "type": "tapis",
+      "x": 10,
+      "y": 14.3
+    },
+    {
+      "rot": 180,
+      "type": "canape",
+      "x": 17,
+      "y": 14.5,
+      "couverture": "basse"
+    },
+    {
+      "rot": 0,
+      "type": "table_basse",
+      "x": 17,
+      "y": 13.4,
+      "couverture": "basse"
+    },
+    {
+      "rot": 0,
+      "type": "fontaine",
+      "x": 19.55,
+      "y": 11.2
+    },
+    {
+      "rot": 0,
+      "type": "extincteur",
+      "x": 21.25,
+      "y": 7.5
+    },
+    {
+      "rot": 0,
+      "type": "poubelle",
+      "x": 22.6,
+      "y": 14.6
+    },
+    {
+      "rot": 0,
+      "type": "casiers_coffre",
+      "x": 24.5,
+      "y": 2.2
+    },
+    {
+      "rot": 0,
+      "type": "casiers_coffre",
+      "x": 25.5,
+      "y": 2.2
+    },
+    {
+      "rot": 0,
+      "type": "casiers_coffre",
+      "x": 26.5,
+      "y": 2.2
+    },
+    {
+      "rot": 0,
+      "type": "casiers_coffre",
+      "x": 27.5,
+      "y": 2.2
+    },
+    {
+      "rot": 0,
+      "type": "casiers_coffre",
+      "x": 28.5,
+      "y": 2.2
+    },
+    {
+      "rot": 0,
+      "type": "casiers_coffre",
+      "x": 29.5,
+      "y": 2.2
+    },
+    {
+      "rot": 90,
+      "type": "casiers_coffre",
+      "x": 29.8,
+      "y": 3.5
+    },
+    {
+      "rot": 90,
+      "type": "casiers_coffre",
+      "x": 29.8,
+      "y": 4.5
+    },
+    {
+      "rot": 90,
+      "type": "casiers_coffre",
+      "x": 29.8,
+      "y": 5.5
+    },
+    {
+      "rot": 0,
+      "type": "palette_billets",
+      "x": 26,
+      "y": 4.3,
+      "couverture": "basse"
+    },
+    {
+      "rot": 0,
+      "type": "palette_billets",
+      "x": 27.4,
+      "y": 5.3,
+      "couverture": "basse"
+    },
+    {
+      "rot": 0,
+      "type": "lingots",
+      "x": 25,
+      "y": 5.5
+    },
+    {
+      "rot": 0,
+      "type": "sac_argent",
+      "x": 28.3,
+      "y": 3.8
+    },
+    {
+      "rot": 0,
+      "type": "sac_argent",
+      "x": 28.7,
+      "y": 4.4
+    },
+    {
+      "rot": 90,
+      "type": "chariot",
+      "x": 25,
+      "y": 3.4,
+      "couverture": "basse"
+    },
+    {
+      "rot": 0,
+      "type": "bureau",
+      "x": 27,
+      "y": 9,
+      "couverture": "basse"
+    },
+    {
+      "rot": -90,
+      "type": "chaise",
+      "x": 27,
+      "y": 9.85
+    },
+    {
+      "rot": 90,
+      "type": "etagere",
+      "x": 29.75,
+      "y": 9.2,
+      "couverture": "haute"
+    },
+    {
+      "rot": 0,
+      "type": "plante",
+      "x": 24.5,
+      "y": 8.5
+    },
+    {
+      "rot": 0,
+      "type": "armoire_classeur",
+      "x": 24.4,
+      "y": 10.6,
+      "couverture": "basse"
+    },
+    {
+      "rot": 0,
+      "type": "ecrans_securite",
+      "x": 27,
+      "y": 12.4,
+      "couverture": "basse"
+    },
+    {
+      "rot": -90,
+      "type": "chaise",
+      "x": 27,
+      "y": 13.2
+    },
+    {
+      "rot": 0,
+      "type": "serveur",
+      "x": 29.6,
+      "y": 13.7,
+      "couverture": "haute"
+    },
+    {
+      "rot": 0,
+      "type": "vestiaires",
+      "x": 25.3,
+      "y": 14.75,
+      "couverture": "haute"
+    },
+    {
+      "rot": 0,
+      "type": "camera",
+      "x": 2.35,
+      "y": 2.35
+    },
+    {
+      "rot": 0,
+      "type": "camera",
+      "x": 19.65,
+      "y": 8.35
+    },
+    {
+      "rot": 0,
+      "type": "camera",
+      "x": 21.35,
+      "y": 2.35
+    },
+    {
+      "rot": 0,
+      "type": "camera",
+      "x": 24.35,
+      "y": 2.65
+    },
+    {
+      "rot": 0,
+      "type": "camera",
+      "x": 2.35,
+      "y": 14
+    },
+    {
+      "rot": 0,
+      "type": "voiture_police",
+      "x": 5,
+      "y": 19,
+      "couverture": "haute"
+    },
+    {
+      "rot": 8,
+      "type": "voiture_police",
+      "x": 13,
+      "y": 19.1,
+      "couverture": "haute"
+    },
+    {
+      "rot": 0,
+      "type": "fourgon_swat",
+      "x": 23.5,
+      "y": 19,
+      "couverture": "haute"
+    },
+    {
+      "rot": 180,
+      "type": "fourgon_braqueurs",
+      "x": 29.2,
+      "y": 21,
+      "couverture": "haute"
+    },
+    {
+      "rot": 0,
+      "type": "barriere",
+      "x": 7.5,
+      "y": 16.75
+    },
+    {
+      "rot": 0,
+      "type": "barriere",
+      "x": 12.5,
+      "y": 16.75
+    },
+    {
+      "rot": 0,
+      "type": "cone",
+      "x": 16.6,
+      "y": 17.6
+    },
+    {
+      "rot": 0,
+      "type": "cone",
+      "x": 17.4,
+      "y": 17.6
+    },
+    {
+      "rot": 0,
+      "type": "lampadaire",
+      "x": 1.5,
+      "y": 17.5
+    },
+    {
+      "rot": 0,
+      "type": "lampadaire",
+      "x": 15.5,
+      "y": 17.5
+    },
+    {
+      "rot": 0,
+      "type": "lampadaire",
+      "x": 29.5,
+      "y": 17.5
+    },
+    {
+      "rot": 0,
+      "type": "poubelle",
+      "x": 5.5,
+      "y": 0.5
+    },
+    {
+      "rot": 0,
+      "type": "poubelle",
+      "x": 6.1,
+      "y": 0.5
+    }
+  ],
+  "apparitions": {
+    "police": [
+      {
+        "id": "chef",
+        "x": 8,
+        "y": 17.5,
+        "rot": -90
+      },
+      {
+        "id": "assaut",
+        "x": 9,
+        "y": 17.5,
+        "rot": -90
+      },
+      {
+        "id": "tireur_elite",
+        "x": 10,
+        "y": 17.5,
+        "rot": -90
+      },
+      {
+        "id": "bouclier",
+        "x": 11,
+        "y": 17.5,
+        "rot": -90
+      },
+      {
+        "id": "medecin",
+        "x": 8.5,
+        "y": 18.3,
+        "rot": -90
+      },
+      {
+        "id": "technicien",
+        "x": 9.5,
+        "y": 18.3,
+        "rot": -90
+      },
+      {
+        "id": "negociateur",
+        "x": 10.5,
+        "y": 18.3,
+        "rot": -90
+      },
+      {
+        "id": "maitre_chien",
+        "x": 11.5,
+        "y": 18.3,
+        "rot": -90
+      }
+    ],
+    "ennemis": [
+      {
+        "id": "braqueur_pistolet",
+        "x": 10,
+        "y": 11,
+        "rot": 90
+      },
+      {
+        "id": "braqueur_pompe",
+        "x": 6,
+        "y": 4.6,
+        "rot": 90
+      },
+      {
+        "id": "braqueur_fusil",
+        "x": 21.5,
+        "y": 9.5,
+        "rot": 90
+      },
+      {
+        "id": "mitrailleur",
+        "x": 26.5,
+        "y": 3.4,
+        "rot": 180
+      },
+      {
+        "id": "tireur_ennemi",
+        "x": 26,
+        "y": 13.4,
+        "rot": 180
+      },
+      {
+        "id": "chef_gang",
+        "x": 27,
+        "y": 9.85,
+        "rot": 180
+      }
+    ],
+    "civils": [
+      {
+        "id": "otage",
+        "x": 4,
+        "y": 9.5,
+        "rot": 0
+      },
+      {
+        "id": "otage",
+        "x": 16,
+        "y": 10,
+        "rot": 180
+      },
+      {
+        "id": "employe",
+        "x": 8.5,
+        "y": 4.5,
+        "rot": 90
+      },
+      {
+        "id": "directeur",
+        "x": 25.2,
+        "y": 9.2,
+        "rot": 0
+      },
+      {
+        "id": "vigile",
+        "x": 12,
+        "y": 12.8,
+        "rot": -90
+      }
+    ]
+  },
+  "objectifs": [
+    {
+      "type": "sauver_otages",
+      "texte": "Libérer tous les otages"
+    },
+    {
+      "type": "arreter",
+      "cible": "chef_gang",
+      "texte": "Arrêter le chef du gang (vivant de préférence)"
+    },
+    {
+      "type": "securiser",
+      "zone": "Salle forte",
+      "x": 27,
+      "y": 4,
+      "texte": "Sécuriser la salle forte"
+    }
+  ]
+}

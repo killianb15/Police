@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Unité d'intervention</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* VOICE : sobre et tendu, un écran de titre de jeu tactique.
+     IDEA : la façade de la banque de nuit, gyrophares, l'équipe prête à entrer.
+     PICTURE : la scène 3D réelle du jeu en fond, caméra qui tourne lentement.
+     COLOUR et TYPE : nuit bleu acier, accent or (insigne), rouge/bleu des gyrophares ; Bebas Neue pour le titre, Barlow pour le texte.
+     LAYOUT : titre et menu à gauche sur un dégradé, la scène occupe tout l'écran. */
+  [hidden] { display: none !important; }
+  :root { --or: #f2c14e; --fond: #0b1017; --texte: #e8edf3; --pale: #93a1b3; --bord: #2a3646; }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; height: 100%; background: var(--fond); color: var(--texte); font: 16px/1.5 Barlow, 'Segoe UI', system-ui, sans-serif; overflow: hidden; }
+  #scene { position: fixed; inset: 0; }
+  #scene canvas { width: 100%; height: 100%; display: block; }
+  .voile-g { position: fixed; inset: 0; background: linear-gradient(90deg, #070b10f2 0%, #070b10d0 30%, #070b1030 62%, transparent 80%); pointer-events: none; }
+  .gyro { position: fixed; inset: 0; pointer-events: none; mix-blend-mode: screen; animation: gyro 1.1s steps(1) infinite; opacity: .16; }
+  @keyframes gyro { 0% { background: radial-gradient(circle at 85% 70%, #e5484d, transparent 45%); } 50% { background: radial-gradient(circle at 70% 75%, #3b82f6, transparent 45%); } }
+  @media (prefers-reduced-motion: reduce) { .gyro { animation: none; } }
+  main { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(20px, 6vw, 96px); max-width: 620px; }
+  .insigne { display: flex; align-items: center; gap: 10px; color: var(--or); font-weight: 700; letter-spacing: .5px; }
+  .insigne svg { width: 34px; height: 34px; }
+  h1 { font: 400 clamp(56px, 8vw, 104px)/.9 'Bebas Neue', Impact, sans-serif; margin: 10px 0 6px; letter-spacing: 1px; text-wrap: balance; }
+  .sous { color: var(--pale); margin: 0 0 28px; max-width: 46ch; }
+  nav { display: flex; flex-direction: column; gap: 8px; width: min(380px, 100%); }
+  nav button, .panneau button { font: 600 17px Barlow, sans-serif; color: var(--texte); background: #121a24cc; border: 1px solid var(--bord); border-left: 4px solid transparent; border-radius: 6px; padding: 12px 16px; text-align: left; cursor: pointer; min-height: 48px; transition: border-color .15s, background .15s, transform .15s; }
+  nav button:hover:not(:disabled), nav button:focus-visible { border-left-color: var(--or); background: #1a2533; transform: translateX(4px); outline: none; }
+  nav button:disabled { opacity: .4; cursor: not-allowed; }
+  nav button.principal { background: var(--or); color: #12100a; border-color: var(--or); }
+  nav button.principal:hover { background: #ffd36a; }
+  nav small { display: block; font-weight: 400; font-size: 13px; color: var(--pale); }
+  nav button.principal small { color: #3d3218; }
+  .pied { position: fixed; bottom: 14px; left: clamp(20px, 6vw, 96px); font-size: 13px; color: #5d6b7c; z-index: 2; }
+  #charge { position: fixed; right: 18px; top: 14px; font-size: 13px; color: var(--pale); z-index: 2; }
+
+  /* panneaux */
+  .fond-panneau { position: fixed; inset: 0; z-index: 5; background: #05080cc0; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .panneau { width: min(640px, 100%); max-height: 92vh; overflow-y: auto; background: #111923; border: 1px solid var(--bord); border-top: 4px solid var(--or); border-radius: 10px; padding: 22px 24px; box-shadow: 0 30px 80px #000; }
+  .panneau h2 { font: 400 40px/1 'Bebas Neue', Impact, sans-serif; margin: 0 0 14px; letter-spacing: .5px; }
+  .panneau label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .panneau input[type=text] { width: 100%; font: 16px Barlow, sans-serif; padding: 11px 12px; border-radius: 6px; border: 1px solid var(--bord); background: #0b1118; color: var(--texte); }
+  .panneau input:focus-visible, .choix-diff button:focus-visible { outline: 2px solid var(--or); outline-offset: 1px; }
+  .choix-diff { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .choix-diff button { text-align: left; min-height: 120px; display: flex; flex-direction: column; gap: 4px; }
+  .choix-diff button b { font-size: 17px; }
+  .choix-diff button span { font-weight: 400; font-size: 13px; color: var(--pale); }
+  .choix-diff button.on { border-color: var(--or); background: #2a2412; }
+  .actions { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+  .actions .ok { background: var(--or); color: #12100a; border-color: var(--or); text-align: center; flex: 1; }
+  .actions button { text-align: center; }
+  .avert { color: #ffb4a8; font-size: 14px; margin-top: 10px; }
+  table.touches { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.touches td { padding: 6px 4px; border-bottom: 1px solid #1d2733; vertical-align: top; }
+  table.touches td:first-child { white-space: nowrap; color: var(--or); font-weight: 600; padding-right: 14px; }
+  kbd { font: 600 13px Barlow, sans-serif; background: #0b1118; border: 1px solid var(--bord); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; }
+  .opt { display: flex; gap: 8px; flex-wrap: wrap; }
+  .opt button { flex: 1; text-align: center; }
+  .opt button.on { border-color: var(--or); background: #2a2412; }
+  /* finitions : grain, vignette, entrée échelonnée, panneaux animés */
+  .vignette { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(ellipse at 60% 55%, transparent 45%, #000a 100%); }
+  .grain { position: fixed; inset: -50%; pointer-events: none; z-index: 1; opacity: .06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain .9s steps(4) infinite; }
+  @keyframes grain { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -2%); } }
+  .monte { animation: monte .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 70ms + 150ms); }
+  @keyframes monte { from { opacity: 0; transform: translateY(16px); } }
+  h1 { text-shadow: 0 4px 30px #000c; }
+  h1::after { content: ''; display: block; width: 72px; height: 4px; margin-top: 14px; background: linear-gradient(90deg, var(--or), transparent); border-radius: 2px; }
+  nav button { position: relative; overflow: hidden; }
+  nav button.principal::before { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, #fff6 50%, transparent 65%); transform: translateX(-120%); animation: reflet 4.5s ease-in-out 1.2s infinite; }
+  @keyframes reflet { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+  nav .ligne { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  nav .ligne button { font-size: 14px; text-align: center; padding: 10px 8px; min-height: 44px; border-left-width: 1px; border-bottom: 3px solid transparent; }
+  nav .ligne button:hover:not(:disabled), nav .ligne button:focus-visible { transform: translateY(-2px); border-left-color: var(--bord); border-bottom-color: var(--or); }
+  nav .ligne svg { display: block; width: 18px; height: 18px; margin: 0 auto 3px; fill: none; stroke: var(--or); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fond-panneau { animation: fondu .2s ease-out; backdrop-filter: blur(3px); }
+  .fond-panneau .panneau { animation: ouvre .28s cubic-bezier(.2,.9,.3,1.15); }
+  .fond-panneau.ferme { animation: fondu .16s ease-in reverse forwards; }
+  .fond-panneau.ferme .panneau { animation: ouvre .16s ease-in reverse forwards; }
+  @keyframes fondu { from { opacity: 0; } }
+  @keyframes ouvre { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+  .panneau h2 { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .panneau h2 .x { font: 400 22px/1 Barlow, sans-serif; width: 36px; height: 36px; min-height: 0; padding: 0; text-align: center; border-left-width: 1px; color: var(--pale); }
+  .panneau h2 .x:hover { color: var(--texte); border-color: var(--or); }
+  .panneau button:hover:not(:disabled) { border-color: #4a5a70; background: #182230; }
+  .panneau button.on:hover { border-color: var(--or); background: #2a2412; }
+  .actions .ok:hover { background: #ffd36a !important; border-color: #ffd36a !important; }
+  /* cartes de mission rapide : aperçu de la carte, record */
+  #missions { grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); }
+  #missions button { position: relative; min-height: 170px; padding: 0; overflow: hidden; justify-content: flex-end; background: #0b1118 50% 35% / 165% no-repeat; border-left-width: 1px; transition: transform .18s, border-color .18s, box-shadow .18s; }
+  #missions button::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #0b111840 0%, #0b1118d8 55%, #0b1118 100%); transition: opacity .2s; }
+  #missions button:hover, #missions button:focus-visible { transform: translateY(-3px); border-color: var(--or); box-shadow: 0 12px 30px #0009; }
+  #missions button:hover::before { opacity: .82; }
+  #missions button { transition: transform .18s, border-color .18s, box-shadow .18s, background-size 1.2s ease-out; } #missions button:hover { background-size: 185%; }
+  #missions button > * { position: relative; padding: 0 12px; }
+  #missions button b { padding-top: 40px; font-size: 16px; } #missions button span { padding-bottom: 12px; }
+  #missions .rec { position: absolute; top: 8px; right: 0; padding: 2px 8px; font-size: 12px; font-weight: 700; color: var(--or); background: #000a; border-radius: 4px 0 0 4px; letter-spacing: 1px; }
+  #missions .rec.vide { color: var(--pale); font-weight: 400; letter-spacing: 0; }
+  #missions .ic { position: absolute; top: 8px; left: 10px; padding: 0; font-size: 22px; filter: drop-shadow(0 2px 4px #000); }
+  /* fil radio en bas à droite */
+  #radio { position: fixed; right: 18px; bottom: 12px; z-index: 2; display: flex; align-items: center; gap: 8px; font: 600 12px/1.2 Barlow, sans-serif; color: var(--pale); background: #0b1017b0; border: 1px solid var(--bord); border-radius: 20px; padding: 5px 12px 5px 8px; max-width: min(520px, 60vw); }
+  #radio i { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 8px #e5484d; animation: rec 1.6s infinite; flex: none; }
+  #radio b { color: var(--or); font-weight: 700; flex: none; }
+  #radio span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .3s; }
+  @keyframes rec { 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .grain, .monte, nav button.principal::before, #radio i, .fond-panneau, .fond-panneau .panneau { animation: none !important; } }
+  @media (max-width: 600px) {
+    #radio { display: none; }
+    .voile-g { background: linear-gradient(180deg, #070b10e0, #070b10a0 70%, #070b1060); }
+    .choix-diff { grid-template-columns: minmax(0, 1fr); }
+    .choix-diff button { min-height: 0; }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js", "three/addons/": "./lib/three/addons/" } }</script>
+</head>
+<body>
+<div id="scene"></div>
+<div class="voile-g"></div>
+<div class="gyro"></div>
+<div class="vignette"></div>
+<div class="grain"></div>
+<main>
+  <div class="insigne monte" style="--i:0"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15 6v10c0 10-6.5 16.5-15 20C11.5 34.5 5 28 5 18V8z" fill="#f2c14e"/><path d="M20 8l10 4v7c0 7-4.4 11.5-10 14-5.6-2.5-10-7-10-14v-7z" fill="#1a2533"/><path d="M20 13l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#f2c14e"/></svg>Police nationale · Unité d'intervention</div>
+  <h1 class="monte" style="--i:1">Unité d'intervention</h1>
+  <p class="sous monte" style="--i:2">Vous êtes le commissaire. Gérez vos huit spécialistes, faites face aux crises de la ville et menez vous-même les assauts les plus dangereux. Chaque mort est définitive.</p>
+  <nav>
+    <button id="continuer" class="principal monte" style="--i:3" hidden>Continuer la campagne<small id="resume"></small></button>
+    <button id="nouvelle" class="monte" style="--i:4">Nouvelle campagne<small>Huit opérations pour démanteler le réseau du Baron</small></button>
+    <button id="rapide" class="monte" style="--i:5">Mission rapide<small>Une opération au choix, sans campagne</small></button>
+    <div class="ligne monte" style="--i:6">
+      <button id="options"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Options</button>
+      <button id="commandes"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h1M10 10h1M14 10h1M18 10h0M7 14h10"/></svg>Commandes</button>
+      <button id="visionneuse" title="Visionneuse des modèles 3D"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Modèles 3D</button>
+    </div>
+  </nav>
+</main>
+<div class="pied monte" style="--i:8">Sauvegarde automatique dans ce navigateur · Échap ferme les panneaux</div>
+<div id="charge">Chargement de la scène…</div>
+<div id="radio" class="monte" style="--i:9" aria-hidden="true"><i></i><b>RADIO</b><span id="radio-txt"></span></div>
+
+<div class="fond-panneau" id="p-nouvelle" hidden><div class="panneau" role="dialog" aria-labelledby="t-nouvelle">
+  <h2 id="t-nouvelle">Nouvelle campagne<button class="x" data-fermer aria-label="Fermer" data-son="fermer">×</button></h2>
+  <label for="nom">Votre nom</label>
+  <input type="text" id="nom" maxlength="32" placeholder="Commissaire Bertin" autocomplete="off">
+  <label>Difficulté</label>
+  <div class="choix-diff" id="diffs"></div>
+  <div class="avert" id="ecrase" hidden>Une campagne est en cours : elle sera remplacée.</div>
+  <div class="actions"><button class="ok" id="go">Prendre le commandement</button><button data-fermer>Retour</button></div>
+</div></div>
+
+<div class="fond-panneau" id="p-rapide" hidden><div class="panneau" role="dialog" aria-labelledby="t-rapide">
+  <h2 id="t-rapide">Mission rapide<button class="x" data-fermer aria-label="Fermer" data-son="fermer">×</button></h2>
+  <div class="choix-diff" id="missions"></div>
+  <div class="actions"><button data-fermer>Retour</button></div>
+</div></div>
+
+<div class="fond-panneau" id="p-options" hidden><div class="panneau" role="dialog" aria-labelledby="t-options">
+  <h2 id="t-options">Options<button class="x" data-fermer aria-label="Fermer" data-son="fermer">×</button></h2>
+  <label>Qualité graphique (missions 3D)</label>
+  <div class="opt" id="qualites"></div>
+  <p style="color:var(--pale);font-size:14px">Basse : sans ombres et sans lissage, pour les ordinateurs portables. S'applique au prochain chargement d'une mission.</p>
+  <label>Résolution adaptative</label>
+  <div class="opt" id="resauto"><button data-v="1">Activée</button><button data-v="0">Désactivée</button></div>
+  <p style="color:var(--pale);font-size:14px">Baisse un peu la définition de l'image quand le jeu ralentit, et la remonte quand il redevient fluide.</p>
+  <label>Arrivée sur les lieux</label>
+  <div class="opt" id="intro"><button data-v="1">Cinématique</button><button data-v="0">Directement en mission</button></div>
+  <p style="color:var(--pale);font-size:14px">Le fourgon arrive toutes sirènes hurlantes et l'équipe se déploie (Espace pour passer).</p>
+  <label>Étiquettes au-dessus des personnages</label>
+  <div class="opt" id="etiq"><button data-v="1">Affichées</button><button data-v="0">Masquées</button></div>
+  <label for="volume">Volume des sons (tirs, explosions…) : <span id="vol-txt"></span></label>
+  <input type="range" id="volume" min="0" max="100" step="5" style="width:100%;accent-color:var(--or)">
+  <div class="actions"><button class="ok" data-fermer>Fermer</button></div>
+</div></div>
+
+<div class="fond-panneau" id="p-commandes" hidden><div class="panneau" role="dialog" aria-labelledby="t-commandes">
+  <h2 id="t-commandes">Commandes et règles<button class="x" data-fermer aria-label="Fermer" data-son="fermer">×</button></h2>
+  <label>Au commissariat</label>
+  <table class="touches">
+    <tr><td>Clic sur un agent</td><td>L'ajouter à l'équipe de la prochaine opération (4 au maximum)</td></tr>
+    <tr><td>Entraîner / Soigner / Fiche</td><td>Gagner de l'expérience, remettre un blessé sur pied, voir les traits et l'historique</td></tr>
+    <tr><td>Recrutement, équipement</td><td>Dépenser les primes des opérations</td></tr>
+  </table>
+  <label>En mission 3D</label>
+  <table class="touches">
+    <tr><td>Clic gauche</td><td>Sélectionner un équipier (<kbd>Maj</kbd> pour en ajouter)</td></tr>
+    <tr><td>Clic droit au sol</td><td>Se déplacer (<kbd>Maj</kbd> : courir)</td></tr>
+    <tr><td>Clic droit sur porte / suspect / civil</td><td>Menu d'actions : ouvrir, enfoncer, charge, flash, menotter, sommation…</td></tr>
+    <tr><td>Clic droit sur une fenêtre</td><td>Store (de l'intérieur), briser la vitre, enjamber. Store baissé = on ne voit ni ne tire à travers</td></tr>
+    <tr><td>Clic droit sur un anneau vert</td><td>Poste de tir : à couvert, portée et vue accrues (idéal pour le tireur d'élite)</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + clic droit</td><td>Scène : ajouter l'ordre <i>à la suite</i> (aller, ouvrir la porte, tirer sur un suspect…)</td></tr>
+    <tr><td><kbd>T</kbd> / <kbd>V</kbd></td><td>Scène : attendre le top / donner le top (tous repartent ensemble)</td></tr>
+    <tr><td><kbd>1</kbd>–<kbd>4</kbd>, <kbd>Tab</kbd></td><td>Choisir un équipier, toute l'équipe</td></tr>
+    <tr><td><kbd>B</kbd> / <kbd>N</kbd></td><td>Se mettre à couvert derrière l'abri le plus proche (accroupi, bien plus dur à toucher) / déployer une barricade (bouclier, technicien). Repères verts et jaunes au sol : les abris</td></tr>
+    <tr><td><kbd>G</kbd> / <kbd>X</kbd> / <kbd>R</kbd></td><td>Grenade flash / annuler l'ordre / règles d'engagement</td></tr>
+    <tr><td><kbd>ZQSD</kbd>, clic molette glissé</td><td>Déplacer la caméra</td></tr>
+    <tr><td><kbd>A</kbd> / <kbd>E</kbd>, <kbd>Alt</kbd> + clic molette glissé</td><td>Tourner la caméra (glisser vers le haut / bas : l'incliner)</td></tr>
+    <tr><td><kbd>Page préc.</kbd> / <kbd>Page suiv.</kbd>, <kbd>Origine</kbd></td><td>Incliner la caméra, revenir à la vue d'origine</td></tr>
+    <tr><td>Molette, <kbd>F</kbd>, <kbd>Maj</kbd>+<kbd>F</kbd>, <kbd>C</kbd></td><td>Zoom, centrer sur l'équipier, le suivre, murs entiers ou coupés</td></tr>
+    <tr><td><kbd>+</kbd> / <kbd>−</kbd>, <kbd>M</kbd></td><td>Vitesse du jeu (ralenti ×0,5, normal, ×2, ×3) / afficher la mini-carte (cliquer dessus y envoie la caméra)</td></tr>
+  </table>
+  <label>Règles</label>
+  <p style="margin:0;color:var(--pale);font-size:15px">La campagne enchaîne des opérations jouées en 3D. Un agent mort ne revient jamais. Les agents gagnent de l'expérience à chaque opération (niveau 1 à 5) et ont des traits qui les rendent meilleurs ou plus fragiles. Une opération ratée est à refaire et coûte la confiance du préfet : à zéro, vous êtes relevé de vos fonctions.</p>
+  <div class="actions"><button class="ok" data-fermer>Fermer</button></div>
+</div></div>
+
+<script type="module">
+import { OPERATIONS } from './campagne/donnees.js';
+import { MISSIONS } from './jeu/missions.js';
+import { installerInterface, naviguer, sonUI } from './jeu/interface.js';
+installerInterface();
+const NB_OPERATIONS = OPERATIONS.length;
+{
+const $ = s => document.querySelector(s);
+const lire = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const ecrire = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
+const effacer = k => { try { localStorage.removeItem(k); } catch { /* indisponible */ } };
+const DIFFS = {
+  facile: ['Recrue', 'Plus de budget, des suspects moins résistants, les agents tombés survivent plus souvent.'],
+  normal: ['Commissaire', "L'expérience prévue : chaque perte compte."],
+  difficile: ['Préfet de fer', 'Budget serré, suspects aguerris, peu de seconde chance.'],
+};
+const QUAL = { haute: 'Haute', moyenne: 'Moyenne', basse: 'Basse' };
+
+// sauvegarde existante
+let save = null;
+try { save = JSON.parse(lire('campagne_sauvegarde') || 'null'); } catch { save = null; }
+if (save && save.version !== 2) save = null; // ancienne sauvegarde (campagne d'avant) : ignorée
+if (save && !save.fini) {
+  $('#continuer').hidden = false;
+  $('#resume').textContent = `${save.commissaire || 'Commissaire'} · opération ${save.operation + 1} / ${NB_OPERATIONS} · ${save.stats.etoiles} ★ · confiance ${Math.round(save.confiance)}`;
+}
+$('#continuer').onclick = () => naviguer('campagne.html');
+const MISS = { banque: ['Opération Coffre-Fort', 'Banque Centrale : un gang armé, des otages, une salle forte.'], entrepot: ['Opération Docks', "Entrepôt du port : trafiquants, rayonnages, laboratoire blindé."],
+  clinique: ['Opération Blouse Blanche', 'Clinique de nuit : couloir, bloc opératoire, pharmacie blindée.'], bureaux: ['Opération Tour de verre', 'Société écran : open space encombré, salle des serveurs, bureau du PDG.'],
+  villa: ['Opération Villa', 'Villa du Baron : jardin, piscine, garage et pièce forte.'] };
+let records = {}; try { records = JSON.parse(lire('records_missions') || '{}'); } catch { records = {}; }
+const rec = k => { const r = records[k]; return r?.parties ? `<em class="rec">${'★'.repeat(r.etoiles) + '☆'.repeat(3 - r.etoiles)}${r.score ? ' · ' + r.score : ''}</em>` : '<em class="rec vide">Jamais jouée</em>'; };
+$('#missions').innerHTML = Object.entries(MISS).map(([k, [n, d]]) => `<button data-m="${k}" data-son="valider"><em class="ic">${MISSIONS[k]?.icone || ''}</em>${rec(k)}<b>${n}</b><span>${d}</span></button>`).join('');
+document.querySelectorAll('#missions button').forEach(b => b.onclick = () => naviguer('mission.html#m=' + b.dataset.m));
+fetch('assets3d/index.json').then(x => x.json()).then(ix => document.querySelectorAll('#missions button').forEach(b => {
+  const m = ix.cartes?.[b.dataset.m]?.miniature; if (m) b.style.backgroundImage = `url('${m}')`;
+})).catch(() => {});
+$('#rapide').onclick = () => ouvrir('#p-rapide');
+$('#visionneuse').onclick = () => naviguer('apercu3d.html');
+
+// panneaux
+let dernierBouton = null;
+const ouvrir = id => {
+  dernierBouton = document.activeElement; sonUI('ouvrir');
+  const p = $(id); p.classList.remove('ferme'); p.hidden = false;
+  (p.querySelector('input') || p.querySelector('.panneau > :not(h2) button, .actions button'))?.focus({ preventScroll: true });
+};
+const fermerPanneau = p => {
+  if (p.hidden || p.classList.contains('ferme')) return;
+  p.classList.add('ferme');
+  setTimeout(() => { p.hidden = true; p.classList.remove('ferme'); dernierBouton?.focus?.({ preventScroll: true }); }, 150);
+};
+document.querySelectorAll('[data-fermer]').forEach(b => { b.dataset.son = 'fermer'; });
+document.querySelectorAll('.fond-panneau').forEach(p => {
+  p.addEventListener('click', e => { if (e.target === p || e.target.closest('[data-fermer]')) { if (e.target === p) sonUI('fermer'); fermerPanneau(p); } });
+});
+addEventListener('keydown', e => {
+  const ouvert = [...document.querySelectorAll('.fond-panneau')].find(p => !p.hidden);
+  if (e.key === 'Escape' && ouvert) { sonUI('fermer'); fermerPanneau(ouvert); return; }
+  // flèches : parcourir le menu principal
+  if (!ouvert && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+    const bs = [...document.querySelectorAll('nav button')].filter(b => !b.hidden && !b.disabled);
+    const i = bs.indexOf(document.activeElement);
+    const j = i < 0 ? 0 : (i + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length;
+    bs[j].focus(); sonUI('survol'); e.preventDefault();
+  }
+});
+
+// nouvelle campagne
+let diff = 'normal';
+$('#diffs').innerHTML = Object.entries(DIFFS).map(([k, [n, d]]) => `<button data-d="${k}"><b>${n}</b><span>${d}</span></button>`).join('');
+const majDiff = () => document.querySelectorAll('#diffs button').forEach(b => b.classList.toggle('on', b.dataset.d === diff));
+document.querySelectorAll('#diffs button').forEach(b => b.onclick = () => { diff = b.dataset.d; majDiff(); });
+majDiff();
+$('#nouvelle').onclick = () => { $('#ecrase').hidden = !(save && !save.fini); ouvrir('#p-nouvelle'); };
+$('#go').dataset.son = 'valider';
+$('#go').onclick = () => {
+  const nom = $('#nom').value.trim() || 'Commissaire Bertin';
+  effacer('campagne_sauvegarde'); effacer('campagne_mission'); effacer('campagne_resultat');
+  ecrire('campagne_nouvelle', JSON.stringify({ nom, difficulte: diff }));
+  naviguer('campagne.html');
+};
+$('#nom').addEventListener('keydown', e => { if (e.key === 'Enter') $('#go').click(); });
+
+// options
+let opts = {}; try { opts = JSON.parse(lire('options_jeu') || '{}'); } catch { opts = {}; }
+opts = { qualite: 'haute', etiquettes: true, volume: .7, resolutionAuto: true, intro: true, ...opts };
+$('#qualites').innerHTML = Object.entries(QUAL).map(([k, n]) => `<button data-q="${k}">${n}</button>`).join('');
+const majOpts = () => {
+  document.querySelectorAll('#qualites button').forEach(b => b.classList.toggle('on', b.dataset.q === opts.qualite));
+  document.querySelectorAll('#etiq button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === !!opts.etiquettes));
+  document.querySelectorAll('#resauto button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === !!opts.resolutionAuto));
+  document.querySelectorAll('#intro button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === !!opts.intro));
+  $('#volume').value = Math.round(opts.volume * 100); $('#vol-txt').textContent = opts.volume > 0 ? Math.round(opts.volume * 100) + ' %' : 'coupé';
+  ecrire('options_jeu', JSON.stringify(opts));
+};
+document.querySelectorAll('#qualites button').forEach(b => b.onclick = () => { opts.qualite = b.dataset.q; majOpts(); });
+document.querySelectorAll('#etiq button').forEach(b => b.onclick = () => { opts.etiquettes = b.dataset.v === '1'; majOpts(); });
+document.querySelectorAll('#resauto button').forEach(b => b.onclick = () => { opts.resolutionAuto = b.dataset.v === '1'; majOpts(); });
+document.querySelectorAll('#intro button').forEach(b => b.onclick = () => { opts.intro = b.dataset.v === '1'; majOpts(); });
+$('#volume').oninput = e => { opts.volume = e.target.value / 100; majOpts(); };
+majOpts();
+$('#options').onclick = () => ouvrir('#p-options');
+$('#commandes').onclick = () => ouvrir('#p-commandes');
+
+// fil radio d'ambiance
+const RADIO = ['Patrouille 12, rien à signaler quai de la Marne.', 'Toutes unités : véhicule volé signalé secteur nord.', 'Central, ici BAC 3, on rentre au poste.',
+  'Alarme silencieuse déclenchée rue Lafayette, une patrouille sur place.', "Rappel : briefing de l'unité à 6 h, salle 2.", 'Le préfet demande un point sur le dossier du Baron.',
+  'Accident sans gravité boulevard Voltaire, circulation ralentie.', "Unité d'intervention en alerte, équipements vérifiés.", 'Central à toutes unités : soyez prudents cette nuit.'];
+let ir = Math.floor(Math.random() * RADIO.length);
+const heure = () => new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+const radio = () => { const t = $('#radio-txt'); t.style.opacity = 0; setTimeout(() => { t.textContent = `${heure()} · ${RADIO[ir++ % RADIO.length]}`; t.style.opacity = 1; }, 300); };
+radio(); setInterval(radio, 7000);
+}
+</script>
+<script type="module">
+// Scène d'arrière-plan : la banque de nuit, l'équipe devant l'entrée, caméra qui tourne lentement.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { texturer } from './jeu/matieres.js';
+const conteneur = document.querySelector('#scene'), charge = document.querySelector('#charge');
+try {
+  const basse = (() => { try { return JSON.parse(localStorage.getItem('options_jeu') || '{}').qualite === 'basse'; } catch { return false; } })();
+  const r = new THREE.WebGLRenderer({ antialias: !basse, powerPreference: 'high-performance' });
+  r.setPixelRatio(Math.min(devicePixelRatio, basse ? 1 : 1.5)); r.outputColorSpace = THREE.SRGBColorSpace;
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .9;
+  r.shadowMap.enabled = !basse; r.shadowMap.type = THREE.PCFSoftShadowMap;
+  conteneur.appendChild(r.domElement);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#0b1017'); scene.fog = new THREE.Fog('#0b1017', 18, 46);
+  scene.add(new THREE.HemisphereLight('#6d86b8', '#1b1712', .9));
+  const lune = new THREE.DirectionalLight('#a9c1ff', 1.3); lune.position.set(-10, 20, 25); lune.castShadow = !basse; lune.shadow.mapSize.set(1024, 1024);
+  Object.assign(lune.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14 }); lune.target.position.set(12, 0, 19); scene.add(lune, lune.target);
+  const rouge = new THREE.PointLight('#ff3040', 0, 16, 1.6), bleu = new THREE.PointLight('#3070ff', 0, 16, 1.6);
+  const lampe = new THREE.PointLight('#ffd9a0', 30, 14, 1.8); lampe.position.set(12, 3.5, 27);
+  scene.add(rouge, bleu, lampe);
+  const cam = new THREE.PerspectiveCamera(36, 1, .3, 120);
+  const taille = () => { const w = conteneur.clientWidth, h = conteneur.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  new ResizeObserver(taille).observe(conteneur); taille();
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const index = await fetch('assets3d/index.json').then(x => x.json());
+  const carte = await loader.loadAsync(index.cartes.banque.fichier);
+  carte.scene.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = !basse; } });
+  scene.add(texturer(carte.scene));
+  // l'équipe alignée devant l'entrée (tuile 9,15 environ ; 1 tuile = 1,25 m)
+  const mixers = [];
+  const placer = async (id, x, z, rot, anim = 'repos', decal = 0) => {
+    const g = await loader.loadAsync(index.personnages[id].fichier);
+    const o = texturer(SkeletonUtils.clone(g.scene)); o.position.set(x, 0, z); o.rotation.y = rot;
+    o.traverse(m => { if (m.isMesh) { m.castShadow = !basse; m.frustumCulled = false; } });
+    const mx = new THREE.AnimationMixer(o); const c = g.animations.find(a => a.name === anim) || g.animations[0];
+    if (c) { const a = mx.clipAction(c); a.play(); a.time = decal; }
+    mixers.push(mx); scene.add(o);
+  };
+  await Promise.all([
+    placer('bouclier', 12.1, 23.6, 0, 'repos', .2), placer('chef', 11, 22.9, .12, 'repos', 0), placer('assaut', 13.2, 22.8, -.15, 'viser', .4),
+    placer('technicien', 10, 22.4, .3, 'repos', .9), placer('medecin', 14.3, 22.3, -.3, 'repos', 1.3), placer('maitre_chien', 8.9, 23.2, .35, 'repos', .5),
+    placer('chien_k9', 9.5, 24, .2, 'repos', .3), placer('tireur_elite', 15.4, 23.1, -.4, 'repos', .7),
+  ]);
+  charge.remove();
+  const horloge = new THREE.Clock(); let t = 0;
+  const boucle = () => {
+    const dt = Math.min(.05, horloge.getDelta()); t += dt;
+    for (const m of mixers) m.update(dt);
+    const ph = Math.floor(t * 1.8) % 2;
+    rouge.intensity = ph ? 60 : 0; bleu.intensity = ph ? 0 : 60;
+    rouge.position.set(6.5, 2.2, 25.5); bleu.position.set(18, 2.2, 25.5);
+    const a = -.42 + Math.sin(t * .06) * .22;
+    cam.position.set(13 + Math.sin(a) * 12, 3.4 + .4 * Math.sin(t * .08), 23 + Math.cos(a) * 12);
+    cam.lookAt(9.5 + Math.sin(a) * 3, 2.1, 21);
+    r.render(scene, cam);
+    requestAnimationFrame(boucle);
+  };
+  boucle();
+} catch (e) { console.error(e); charge.textContent = location.protocol === 'file:' ? 'Lancez le jeu avec lancer_jeu.bat pour voir la scène.' : 'Scène indisponible.'; }
+</script>
+</body>
+</html>

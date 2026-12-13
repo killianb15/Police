@@ -1,0 +1,674 @@
+{
+  "id": "clinique",
+  "tailleTuile": 64,
+  "nom": "Clinique Saint-Roch",
+  "largeur": 32,
+  "hauteur": 22,
+  "note": "Généré par tools/cartes/clinique.mjs. Coordonnées en tuiles (centre), rot en degrés.",
+  "grille": [
+    "................................",
+    ".WWWGGWWWWWWGGWWWWWWWWWWWWWGGWW.",
+    ".WAAAAAAAWTTTTTTTWLLLLLLWOOOOOW.",
+    ".WAAAAAAAWTTTTTTTWLLLLLLWOOOOOG.",
+    ".WAAAAAAAWTTTTTTTWLLLLLLWOOOOOG.",
+    ".WAAAAAAAWTTTTTTTWLLLLLLWOOOOOW.",
+    ".WWWWDWWWWWWWDWWWWWWXWWWWWWDWWW.",
+    ".WSSSSSSSSSSSSSSSSSSSSSSSSSSSSW.",
+    ".BSSSSSSSSSSSSSSSSSSSSSSSSSSSSW.",
+    ".WWWWWDWWWWWDWWWWWWDWWWWWWDWWWW.",
+    ".WMMMMMMMMMMMMMMWPPPPPPWHHHHHHW.",
+    ".WMMMMMMMKKKMMMMWPPPPPPWHHHHHHW.",
+    ".WMMMMMMMMMMMMMMDPPPPPPWHHHHHHB.",
+    ".WMMMMMMMMMMMMMMWPPPPPPWHHHHHHW.",
+    ".WMMMMMMMMMMMMMMWPPPPPPWHHHHHHW.",
+    ".WWGGWWWEWWGGWWWWWWGGWWWWWGGWWW.",
+    "................................",
+    "................................",
+    "================================",
+    "================================",
+    "--------------------------------",
+    "================================"
+  ],
+  "legende": {
+    ".": {
+      "tuile": "sol_trottoir",
+      "solide": false
+    },
+    "=": {
+      "tuile": "sol_asphalte",
+      "solide": false
+    },
+    "-": {
+      "tuile": "sol_asphalte_ligne",
+      "solide": false
+    },
+    "J": {
+      "tuile": "sol_herbe",
+      "solide": false
+    },
+    "Y": {
+      "tuile": "sol_gravier",
+      "solide": false
+    },
+    "U": {
+      "tuile": "piscine",
+      "solide": true,
+      "bloqueVue": false
+    },
+    "W": {
+      "tuile": "mur_*",
+      "solide": true,
+      "bloqueVue": true
+    },
+    "G": {
+      "tuile": "fenetre",
+      "solide": true,
+      "bloqueVue": false,
+      "cassable": true
+    },
+    "D": {
+      "tuile": "porte_fermee",
+      "porte": true
+    },
+    "E": {
+      "tuile": "entree_vitree",
+      "porte": true,
+      "bloqueVue": false
+    },
+    "X": {
+      "tuile": "porte_blindee",
+      "porte": true,
+      "verrouillee": true
+    },
+    "B": {
+      "tuile": "porte_service",
+      "porte": true,
+      "verrouillee": true
+    },
+    "K": {
+      "tuile": "comptoir",
+      "solide": true,
+      "bloqueVue": false,
+      "couverture": "haute"
+    },
+    "A": {
+      "tuile": "sol_clinique",
+      "solide": false,
+      "zone": "Salle de soins"
+    },
+    "T": {
+      "tuile": "sol_carrelage",
+      "solide": false,
+      "zone": "Bloc opératoire"
+    },
+    "L": {
+      "tuile": "sol_labo",
+      "solide": false,
+      "zone": "Pharmacie"
+    },
+    "O": {
+      "tuile": "sol_bois",
+      "solide": false,
+      "zone": "Bureau médical"
+    },
+    "S": {
+      "tuile": "sol_beton",
+      "solide": false,
+      "zone": "Couloir"
+    },
+    "M": {
+      "tuile": "sol_marbre",
+      "solide": false,
+      "zone": "Accueil"
+    },
+    "P": {
+      "tuile": "sol_parquet",
+      "solide": false,
+      "zone": "Salle du personnel"
+    },
+    "H": {
+      "tuile": "sol_beton",
+      "solide": false,
+      "zone": "Réserve"
+    }
+  },
+  "objets": [
+    {
+      "type": "lit_hopital",
+      "x": 3.4,
+      "y": 2.7,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "lit_hopital",
+      "x": 7.2,
+      "y": 2.7,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "armoire_classeur",
+      "x": 8.5,
+      "y": 5.45,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "chariot",
+      "x": 3.3,
+      "y": 5.3,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "lit_hopital",
+      "x": 13.5,
+      "y": 3.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "table_labo",
+      "x": 11.2,
+      "y": 2.5,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "serveur",
+      "x": 16.5,
+      "y": 2.6,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "chariot",
+      "x": 15.6,
+      "y": 5.3,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "etagere",
+      "x": 19.3,
+      "y": 2.3,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "etagere",
+      "x": 22.6,
+      "y": 2.3,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "etagere",
+      "x": 23.7,
+      "y": 4.3,
+      "rot": 90,
+      "couverture": "haute"
+    },
+    {
+      "type": "caisse",
+      "x": 18.6,
+      "y": 4.9,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "table_labo",
+      "x": 21,
+      "y": 4.3,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "bureau",
+      "x": 27.5,
+      "y": 3.2,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "chaise",
+      "x": 27.5,
+      "y": 2.4,
+      "rot": 90
+    },
+    {
+      "type": "etagere",
+      "x": 29.6,
+      "y": 4,
+      "rot": 90,
+      "couverture": "haute"
+    },
+    {
+      "type": "plante",
+      "x": 25.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "type": "plante",
+      "x": 2.5,
+      "y": 7.35,
+      "rot": 0
+    },
+    {
+      "type": "extincteur",
+      "x": 10,
+      "y": 7.15,
+      "rot": 0
+    },
+    {
+      "type": "extincteur",
+      "x": 23.5,
+      "y": 8.85,
+      "rot": 0
+    },
+    {
+      "type": "chariot",
+      "x": 8.5,
+      "y": 8.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "armoire_classeur",
+      "x": 16.5,
+      "y": 7.3,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "lit_hopital",
+      "x": 24,
+      "y": 7.5,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "banc",
+      "x": 4,
+      "y": 12.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "banc",
+      "x": 4,
+      "y": 13.9,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "table_basse",
+      "x": 6.5,
+      "y": 13.2,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "plante",
+      "x": 2.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "type": "plante",
+      "x": 15.5,
+      "y": 14.5,
+      "rot": 0
+    },
+    {
+      "type": "distributeur",
+      "x": 14.5,
+      "y": 10.4,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "fontaine",
+      "x": 15.6,
+      "y": 10.3,
+      "rot": 0
+    },
+    {
+      "type": "pilier",
+      "x": 12.5,
+      "y": 13.2,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "poste_guichet",
+      "x": 10,
+      "y": 11.4,
+      "rot": 0
+    },
+    {
+      "type": "table_basse",
+      "x": 19.5,
+      "y": 12,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "canape",
+      "x": 19.5,
+      "y": 13.8,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "vestiaires",
+      "x": 21.8,
+      "y": 10.3,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "fontaine",
+      "x": 17.3,
+      "y": 10.3,
+      "rot": 0
+    },
+    {
+      "type": "plan_travail",
+      "x": 22.7,
+      "y": 13,
+      "rot": 90,
+      "couverture": "basse"
+    },
+    {
+      "type": "palette_caisses",
+      "x": 25,
+      "y": 11,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "caisse",
+      "x": 25,
+      "y": 12.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "futs",
+      "x": 29,
+      "y": 14,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "etagere",
+      "x": 29.7,
+      "y": 11,
+      "rot": 90,
+      "couverture": "haute"
+    },
+    {
+      "type": "palette_caisses",
+      "x": 27.5,
+      "y": 13.9,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "voiture_police",
+      "x": 5,
+      "y": 19,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "voiture_police",
+      "x": 24,
+      "y": 19.2,
+      "rot": -8,
+      "couverture": "haute"
+    },
+    {
+      "type": "fourgon_swat",
+      "x": 15.5,
+      "y": 19.1,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "voiture_civile",
+      "x": 21,
+      "y": 16.9,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "fourgon_braqueurs",
+      "x": 28,
+      "y": 20.6,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "barriere",
+      "x": 3,
+      "y": 16.35,
+      "rot": 0
+    },
+    {
+      "type": "barriere",
+      "x": 26,
+      "y": 16.35,
+      "rot": 0
+    },
+    {
+      "type": "cone",
+      "x": 13,
+      "y": 16.5,
+      "rot": 0
+    },
+    {
+      "type": "cone",
+      "x": 13.7,
+      "y": 16.6,
+      "rot": 0
+    },
+    {
+      "type": "lampadaire",
+      "x": 1.2,
+      "y": 16.9,
+      "rot": 0
+    },
+    {
+      "type": "lampadaire",
+      "x": 14.5,
+      "y": 16.9,
+      "rot": 0
+    },
+    {
+      "type": "lampadaire",
+      "x": 29.5,
+      "y": 16.9,
+      "rot": 0
+    }
+  ],
+  "apparitions": {
+    "police": [
+      {
+        "id": "chef",
+        "x": 7,
+        "y": 16.6,
+        "rot": -90
+      },
+      {
+        "id": "assaut",
+        "x": 8,
+        "y": 16.6,
+        "rot": -90
+      },
+      {
+        "id": "tireur_elite",
+        "x": 9,
+        "y": 16.6,
+        "rot": -90
+      },
+      {
+        "id": "bouclier",
+        "x": 10,
+        "y": 16.6,
+        "rot": -90
+      },
+      {
+        "id": "medecin",
+        "x": 7,
+        "y": 17.3,
+        "rot": -90
+      },
+      {
+        "id": "technicien",
+        "x": 8,
+        "y": 17.3,
+        "rot": -90
+      },
+      {
+        "id": "negociateur",
+        "x": 9,
+        "y": 17.3,
+        "rot": -90
+      },
+      {
+        "id": "maitre_chien",
+        "x": 10,
+        "y": 17.3,
+        "rot": -90
+      }
+    ],
+    "ennemis": [
+      {
+        "id": "braqueur_pistolet",
+        "x": 7.5,
+        "y": 11.2,
+        "rot": 90,
+        "nom": "Guetteur de l'accueil"
+      },
+      {
+        "id": "braqueur_fusil",
+        "x": 4,
+        "y": 7.5,
+        "rot": 0,
+        "nom": "Homme de main au fusil",
+        "patrouille": [
+          [
+            3,
+            7.5
+          ],
+          [
+            28.5,
+            7.5
+          ]
+        ]
+      },
+      {
+        "id": "braqueur_pompe",
+        "x": 11.6,
+        "y": 4.5,
+        "rot": 0,
+        "nom": "Gardien du bloc"
+      },
+      {
+        "id": "tireur_ennemi",
+        "x": 21.5,
+        "y": 11.6,
+        "rot": 180,
+        "nom": "Tireur du personnel"
+      },
+      {
+        "id": "mitrailleur",
+        "x": 21.5,
+        "y": 3.2,
+        "rot": 90,
+        "nom": "Garde de la pharmacie"
+      },
+      {
+        "id": "chef_gang",
+        "x": 26,
+        "y": 4.6,
+        "rot": 0,
+        "nom": "Le Toubib"
+      },
+      {
+        "id": "braqueur_pistolet",
+        "x": 27,
+        "y": 12,
+        "rot": 180,
+        "nom": "Guetteur de la réserve"
+      }
+    ],
+    "civils": [
+      {
+        "id": "otage",
+        "x": 3.5,
+        "y": 11.3,
+        "rot": 90,
+        "nom": "Patiente"
+      },
+      {
+        "id": "otage",
+        "x": 4.7,
+        "y": 11.4,
+        "rot": 90,
+        "nom": "Patient"
+      },
+      {
+        "id": "employe",
+        "x": 5,
+        "y": 4.3,
+        "rot": -90,
+        "nom": "Infirmière"
+      },
+      {
+        "id": "otage",
+        "x": 12.5,
+        "y": 5.3,
+        "rot": -90,
+        "nom": "Chirurgien"
+      },
+      {
+        "id": "directeur",
+        "x": 18,
+        "y": 11,
+        "rot": 0,
+        "nom": "Médecin-chef",
+        "code": true
+      },
+      {
+        "id": "vigile",
+        "x": 10.5,
+        "y": 10.4,
+        "rot": 90,
+        "nom": "Agent d'accueil"
+      }
+    ]
+  },
+  "objectifs": [
+    {
+      "type": "sauver_otages",
+      "texte": "Libérer le personnel et les patients"
+    },
+    {
+      "type": "arreter",
+      "cible": "chef_gang",
+      "texte": "Arrêter le Toubib"
+    },
+    {
+      "type": "securiser",
+      "zone": "Pharmacie",
+      "x": 21,
+      "y": 3.5,
+      "texte": "Sécuriser la pharmacie"
+    }
+  ]
+}

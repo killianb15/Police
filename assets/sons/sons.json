@@ -1,0 +1,23 @@
+{
+  "_aide": "Listez ici vos fichiers audio (chemins relatifs à assets/sons/, formats .ogg .wav .mp3). Plusieurs variantes par son : une est tirée au hasard. Une liste vide = son synthétisé. Voir LISEZMOI.md.",
+  "pistolet": [],
+  "revolver_or": [],
+  "pm": [],
+  "carabine": [],
+  "ak": [],
+  "mitrailleuse": [],
+  "precision": [],
+  "chasse": [],
+  "pompe": [],
+  "pompe_scie": [],
+  "impact_beton": [],
+  "impact_metal": [],
+  "impact_bois": [],
+  "impact_chair": [],
+  "verre": [],
+  "douille": [],
+  "explosion": [],
+  "flashbang": [],
+  "porte_enfoncee": [],
+  "menottes": []
+}

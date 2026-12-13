@@ -1,0 +1,679 @@
+{
+  "id": "villa",
+  "tailleTuile": 64,
+  "nom": "Villa du Baron",
+  "largeur": 34,
+  "hauteur": 23,
+  "note": "Généré par tools/cartes/villa.mjs. Coordonnées en tuiles (centre), rot en degrés.",
+  "grille": [
+    "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+    "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+    "JJJJJWWGGWGWWWGWGGWWWWWWWWWJJJJJJJ",
+    "JJJJJWPPPPPPWOOOOOOWVVVVVVWJJJJJJJ",
+    "JJJJJGPPPPPPWOOOOOOWVVVVVVWJUUUUUJ",
+    "JJJJJGPPPPPPWOOOOOOWVVVVVVWJUUUUUJ",
+    "JJJJJWPPPPPPWOOOOOOWVVVVVVWJUUUUUJ",
+    "JJJJJWWWWDWWWWWDWWWWWWXWWWWJUUUUUJ",
+    "JJJJJBSSSSSSSSSSSSSSSSSSSSDJUUUUUJ",
+    "JJJJJWWWDWWWWDWWWWDWWWDWWWWJUUUUUJ",
+    "JJJJJWMMMMMMMMMWRRRRWHHHHHWJJJJJJJ",
+    "JJJJJGMMMMMMMMMWRRRRWHHHHHGJJJJJJJ",
+    "JJJJJGMMMMMMMMMDRRRRDHHHHHGJJJJJJJ",
+    "JJJJJWMMMMMMMMMWRRRRWHHHHHWJJJJJJJ",
+    "JJJJJWMMMMMMMMMWRRRRWHHHHHWJJJJJJJ",
+    "JJJJJWWGWEWGDWWWWGGWWBBWWWWJJJJJJJ",
+    "JJJJJJJJJJJJJJJJJJJJYYYYJJJJJJJJJJ",
+    "JJJJJJJJJJJJJJJJJJJJYYYYJJJJJJJJJJ",
+    "JJJJJJJJJJJJJJJJJJJJYYYYJJJJJJJJJJ",
+    "..................................",
+    "==================================",
+    "----------------------------------",
+    "=================================="
+  ],
+  "legende": {
+    ".": {
+      "tuile": "sol_trottoir",
+      "solide": false
+    },
+    "=": {
+      "tuile": "sol_asphalte",
+      "solide": false
+    },
+    "-": {
+      "tuile": "sol_asphalte_ligne",
+      "solide": false
+    },
+    "J": {
+      "tuile": "sol_herbe",
+      "solide": false
+    },
+    "Y": {
+      "tuile": "sol_gravier",
+      "solide": false
+    },
+    "U": {
+      "tuile": "piscine",
+      "solide": true,
+      "bloqueVue": false
+    },
+    "W": {
+      "tuile": "mur_*",
+      "solide": true,
+      "bloqueVue": true
+    },
+    "G": {
+      "tuile": "fenetre",
+      "solide": true,
+      "bloqueVue": false,
+      "cassable": true
+    },
+    "D": {
+      "tuile": "porte_fermee",
+      "porte": true
+    },
+    "E": {
+      "tuile": "entree_vitree",
+      "porte": true,
+      "bloqueVue": false
+    },
+    "X": {
+      "tuile": "porte_blindee",
+      "porte": true,
+      "verrouillee": true
+    },
+    "B": {
+      "tuile": "porte_service",
+      "porte": true,
+      "verrouillee": true
+    },
+    "K": {
+      "tuile": "comptoir",
+      "solide": true,
+      "bloqueVue": false,
+      "couverture": "haute"
+    },
+    "P": {
+      "tuile": "sol_parquet",
+      "solide": false,
+      "zone": "Chambre"
+    },
+    "O": {
+      "tuile": "sol_bois",
+      "solide": false,
+      "zone": "Bureau du Baron"
+    },
+    "V": {
+      "tuile": "sol_coffre",
+      "solide": false,
+      "zone": "Pièce forte"
+    },
+    "S": {
+      "tuile": "sol_beton",
+      "solide": false,
+      "zone": "Couloir"
+    },
+    "M": {
+      "tuile": "sol_marbre",
+      "solide": false,
+      "zone": "Salon"
+    },
+    "R": {
+      "tuile": "sol_carrelage_cuisine",
+      "solide": false,
+      "zone": "Cuisine"
+    },
+    "H": {
+      "tuile": "sol_beton",
+      "solide": false,
+      "zone": "Garage"
+    }
+  },
+  "objets": [
+    {
+      "type": "lit",
+      "x": 8,
+      "y": 4.2,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "armoire_classeur",
+      "x": 11.5,
+      "y": 3.4,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "etagere",
+      "x": 6.3,
+      "y": 5.5,
+      "rot": 90,
+      "couverture": "haute"
+    },
+    {
+      "type": "plante",
+      "x": 11.5,
+      "y": 6.4,
+      "rot": 0
+    },
+    {
+      "type": "bureau",
+      "x": 16,
+      "y": 4.2,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "chaise",
+      "x": 16,
+      "y": 3.4,
+      "rot": 90
+    },
+    {
+      "type": "etagere",
+      "x": 14.5,
+      "y": 3.3,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "armoire_classeur",
+      "x": 18.5,
+      "y": 5.5,
+      "rot": 90,
+      "couverture": "basse"
+    },
+    {
+      "type": "palette_billets",
+      "x": 13.8,
+      "y": 5.8,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "plante",
+      "x": 18.5,
+      "y": 3.4,
+      "rot": 0
+    },
+    {
+      "type": "casiers_coffre",
+      "x": 21,
+      "y": 3.3,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "casiers_coffre",
+      "x": 22.2,
+      "y": 3.3,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "casiers_coffre",
+      "x": 23.4,
+      "y": 3.3,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "palette_billets",
+      "x": 24.8,
+      "y": 4,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "palette_billets",
+      "x": 24.8,
+      "y": 5.8,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "sac_argent",
+      "x": 21,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "type": "lingots",
+      "x": 21.8,
+      "y": 5.8,
+      "rot": 0
+    },
+    {
+      "type": "tapis",
+      "x": 9,
+      "y": 11.6,
+      "rot": 0
+    },
+    {
+      "type": "canape",
+      "x": 9,
+      "y": 12.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "table_basse",
+      "x": 9,
+      "y": 11.3,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "canape",
+      "x": 6.5,
+      "y": 11.6,
+      "rot": 90,
+      "couverture": "basse"
+    },
+    {
+      "type": "etagere",
+      "x": 11.2,
+      "y": 10.3,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "table_reunion",
+      "x": 12,
+      "y": 13,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "plante",
+      "x": 14.5,
+      "y": 14.4,
+      "rot": 0
+    },
+    {
+      "type": "plante",
+      "x": 6.4,
+      "y": 14.5,
+      "rot": 0
+    },
+    {
+      "type": "plan_travail",
+      "x": 17.5,
+      "y": 14.65,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "table_basse",
+      "x": 17.5,
+      "y": 12.2,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "armoire_classeur",
+      "x": 16.4,
+      "y": 10.4,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "fourgon_braqueurs",
+      "x": 24.6,
+      "y": 12.3,
+      "rot": 90,
+      "couverture": "haute"
+    },
+    {
+      "type": "caisse",
+      "x": 21.6,
+      "y": 13.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "haie",
+      "x": 3,
+      "y": 17.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "haie",
+      "x": 5.3,
+      "y": 17.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "haie",
+      "x": 7.6,
+      "y": 17.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "haie",
+      "x": 15.6,
+      "y": 17.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "haie",
+      "x": 17.9,
+      "y": 17.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "haie",
+      "x": 27.5,
+      "y": 17.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "haie",
+      "x": 29.8,
+      "y": 17.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "arbre",
+      "x": 2.5,
+      "y": 4,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "arbre",
+      "x": 2.5,
+      "y": 12,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "arbre",
+      "x": 32.4,
+      "y": 2.2,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "arbre",
+      "x": 31,
+      "y": 14.5,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "arbre",
+      "x": 14,
+      "y": 0.9,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "banc",
+      "x": 30,
+      "y": 11,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "table_basse",
+      "x": 32.6,
+      "y": 11,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "plante",
+      "x": 27.4,
+      "y": 3.6,
+      "rot": 0
+    },
+    {
+      "type": "plante",
+      "x": 27.4,
+      "y": 9.6,
+      "rot": 0
+    },
+    {
+      "type": "voiture_civile",
+      "x": 25.6,
+      "y": 17.6,
+      "rot": 90,
+      "couverture": "haute"
+    },
+    {
+      "type": "voiture_police",
+      "x": 6,
+      "y": 21.2,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "voiture_police",
+      "x": 16,
+      "y": 21.2,
+      "rot": -6,
+      "couverture": "haute"
+    },
+    {
+      "type": "fourgon_swat",
+      "x": 28,
+      "y": 21.2,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "lampadaire",
+      "x": 1,
+      "y": 19.4,
+      "rot": 0
+    },
+    {
+      "type": "lampadaire",
+      "x": 19.4,
+      "y": 19.4,
+      "rot": 0
+    },
+    {
+      "type": "lampadaire",
+      "x": 32.5,
+      "y": 19.4,
+      "rot": 0
+    }
+  ],
+  "apparitions": {
+    "police": [
+      {
+        "id": "chef",
+        "x": 10.5,
+        "y": 19.25,
+        "rot": -90
+      },
+      {
+        "id": "assaut",
+        "x": 11.5,
+        "y": 19.25,
+        "rot": -90
+      },
+      {
+        "id": "tireur_elite",
+        "x": 12.5,
+        "y": 19.25,
+        "rot": -90
+      },
+      {
+        "id": "bouclier",
+        "x": 13.5,
+        "y": 19.25,
+        "rot": -90
+      },
+      {
+        "id": "medecin",
+        "x": 10.5,
+        "y": 19.95,
+        "rot": -90
+      },
+      {
+        "id": "technicien",
+        "x": 11.5,
+        "y": 19.95,
+        "rot": -90
+      },
+      {
+        "id": "negociateur",
+        "x": 12.5,
+        "y": 19.95,
+        "rot": -90
+      },
+      {
+        "id": "maitre_chien",
+        "x": 13.5,
+        "y": 19.95,
+        "rot": -90
+      }
+    ],
+    "ennemis": [
+      {
+        "id": "braqueur_fusil",
+        "x": 4.2,
+        "y": 16.6,
+        "rot": -90,
+        "nom": "Sentinelle du jardin",
+        "patrouille": [
+          [
+            4.2,
+            16.6
+          ],
+          [
+            4.2,
+            1
+          ],
+          [
+            27.2,
+            1
+          ],
+          [
+            27.2,
+            16.2
+          ],
+          [
+            4.2,
+            16.6
+          ]
+        ]
+      },
+      {
+        "id": "braqueur_pompe",
+        "x": 10.5,
+        "y": 5,
+        "rot": 180,
+        "nom": "Gardien de la chambre"
+      },
+      {
+        "id": "braqueur_pistolet",
+        "x": 7.5,
+        "y": 13.8,
+        "rot": 0,
+        "nom": "Homme du salon"
+      },
+      {
+        "id": "braqueur_pistolet",
+        "x": 18.5,
+        "y": 11.5,
+        "rot": 180,
+        "nom": "Homme de la cuisine"
+      },
+      {
+        "id": "tireur_ennemi",
+        "x": 21.6,
+        "y": 11.5,
+        "rot": 0,
+        "nom": "Tireur du garage"
+      },
+      {
+        "id": "mitrailleur",
+        "x": 23,
+        "y": 5,
+        "rot": 90,
+        "nom": "Garde de la pièce forte"
+      },
+      {
+        "id": "chef_gang",
+        "x": 17.5,
+        "y": 5.8,
+        "rot": 180,
+        "nom": "Le Baron"
+      },
+      {
+        "id": "braqueur_pistolet",
+        "x": 27.5,
+        "y": 10.5,
+        "rot": 0,
+        "nom": "Garde de la piscine"
+      }
+    ],
+    "civils": [
+      {
+        "id": "otage",
+        "x": 7.2,
+        "y": 6.2,
+        "rot": -90,
+        "nom": "Épouse du comptable"
+      },
+      {
+        "id": "otage",
+        "x": 8.6,
+        "y": 6.2,
+        "rot": -90,
+        "nom": "Fils du comptable"
+      },
+      {
+        "id": "employe",
+        "x": 17,
+        "y": 13.3,
+        "rot": 0,
+        "nom": "Le comptable",
+        "code": true
+      },
+      {
+        "id": "employe",
+        "x": 13.8,
+        "y": 11.2,
+        "rot": 180,
+        "nom": "Femme de ménage"
+      },
+      {
+        "id": "vigile",
+        "x": 31,
+        "y": 12.6,
+        "rot": 180,
+        "nom": "Jardinier"
+      }
+    ]
+  },
+  "objectifs": [
+    {
+      "type": "sauver_otages",
+      "texte": "Libérer la famille du comptable"
+    },
+    {
+      "type": "arreter",
+      "cible": "chef_gang",
+      "texte": "Arrêter le Baron"
+    },
+    {
+      "type": "securiser",
+      "zone": "Pièce forte",
+      "x": 22.5,
+      "y": 4.5,
+      "texte": "Sécuriser la pièce forte"
+    }
+  ]
+}

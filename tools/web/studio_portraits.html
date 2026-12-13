@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Studio portraits</title>
+<!-- Rendu WebGL des portraits (buste éclairé) : ouvert par tools/web/portraits_webgl.mjs dans un navigateur sans fenêtre. -->
+<script type="importmap">{ "imports": { "three": "../../lib/three/three.module.min.js", "three/addons/": "../../lib/three/addons/" } }</script>
+<style>body { margin: 0; background: #223; } canvas { display: block; }</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const T = +(new URLSearchParams(location.search).get('taille') || 384);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(T, T); renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight('#e6eeff', '#4a3a2c', 1.5));
+const cle = new THREE.DirectionalLight('#fff1dc', 2.6); cle.position.set(1.2, 1.6, 2.2); scene.add(cle);
+const contre = new THREE.DirectionalLight('#7fb2ff', 2.2); contre.position.set(-1.5, 1.2, -1.6); scene.add(contre);
+const bouche = new THREE.DirectionalLight('#ffffff', .5); bouche.position.set(-1.6, .2, 1); scene.add(bouche);
+const camera = new THREE.PerspectiveCamera(24, 1, .05, 20);
+const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+const index = await fetch('../../assets3d/index.json').then(r => r.json());
+// réglages par personnage : azimut (degrés), hauteur du cadrage, ouverture
+const REGLAGES = { bouclier: { az: -62, el: .16 }, chien_k9: { az: 40, h: -.01, d: 1.1 } };
+window.resultats = {};
+for (const [id, it] of Object.entries(index.personnages)) {
+  const g = await loader.loadAsync('../../' + it.fichier);
+  const o = g.scene; scene.add(o);
+  const repos = g.animations.find(a => a.name === 'repos');
+  const mixer = new THREE.AnimationMixer(o);
+  if (repos) { mixer.clipAction(repos).play(); mixer.update(.25); }
+  o.updateMatrixWorld(true);
+  o.traverse(m => { if (m.isMesh) { m.frustumCulled = false; if (m.material) { m.material.flatShading = true; m.material.needsUpdate = true; } } });
+  const os = o.getObjectByName('tete'), c = new THREE.Vector3(); os.getWorldPosition(c);
+  const r = REGLAGES[id] || {}, chien = id === 'chien_k9';
+  c.y += chien ? (r.h || 0) : .17;
+  const A = (r.az ?? 22) * Math.PI / 180, d = (r.d || 1.5);
+  camera.position.set(c.x + Math.sin(A) * d, c.y + .1 + (r.el || 0), c.z + Math.cos(A) * d);
+  camera.lookAt(c.x, c.y - .05, c.z);
+  renderer.render(scene, camera);
+  window.resultats[id] = renderer.domElement.toDataURL('image/png');
+  scene.remove(o);
+}
+window.fini = true;
+</script>
+</body>
+</html>

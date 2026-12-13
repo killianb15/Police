@@ -1,0 +1,817 @@
+{
+  "id": "bureaux",
+  "tailleTuile": 64,
+  "nom": "Siège de Helios Conseil",
+  "largeur": 34,
+  "hauteur": 23,
+  "note": "Généré par tools/cartes/bureaux.mjs. Coordonnées en tuiles (centre), rot en degrés.",
+  "grille": [
+    "...............................===",
+    ".WWWGGWGWWWWWGGWWGGWWGGWWWWWWWW===",
+    ".WPPPPPPPPWNNNNNNNNNNNNNWTTTTTW===",
+    ".GPPPPPPPPWNNNNNNNNNNNNNWTTTTTW===",
+    ".GPPPPPPPPWNNNNNNNNNNNNNXTTTTTW===",
+    ".WPPPPPPPPDNNNNNNNNNNNNNWTTTTTW===",
+    ".WPPPPPPPPWNNNNNNNNNNNNNWTTTTTW===",
+    ".GPPPPPPPPWNNNNNNNNNNNNNWTTTTTW===",
+    ".WPPPPPPPPWNNNNNNNNNNNNNWWWWWWW===",
+    ".WPPPPPPPPWNNNNNNNNNNNNNWOOOOOW===",
+    ".WWWWDWWWWWNNNNNNNNNNNNNWOOOOOG===",
+    ".WMMMMMMMMWNNNNNNNNNNNNNDOOOOOG===",
+    ".WMMMMMMMMDNNNNNNNNNNNNNWOOOOOW===",
+    ".WMMMMKKKMWWWWDWWWWWWDWWWOOOOOW===",
+    ".BMMMMMMMMWRRRRRRRWSSSSSWOOOOOG===",
+    ".WMMMMMMMMWRRRRRRRDSSSSSWOOOOOG===",
+    ".WMMMMMMMMWRRRRRRRWSSSSSWOOOOOW===",
+    ".WWGWEWGWWWWGWWGWWWWWWBWWWWWWWW===",
+    "..................................",
+    "..................................",
+    "==================================",
+    "----------------------------------",
+    "=================================="
+  ],
+  "legende": {
+    ".": {
+      "tuile": "sol_trottoir",
+      "solide": false
+    },
+    "=": {
+      "tuile": "sol_asphalte",
+      "solide": false
+    },
+    "-": {
+      "tuile": "sol_asphalte_ligne",
+      "solide": false
+    },
+    "J": {
+      "tuile": "sol_herbe",
+      "solide": false
+    },
+    "Y": {
+      "tuile": "sol_gravier",
+      "solide": false
+    },
+    "U": {
+      "tuile": "piscine",
+      "solide": true,
+      "bloqueVue": false
+    },
+    "W": {
+      "tuile": "mur_*",
+      "solide": true,
+      "bloqueVue": true
+    },
+    "G": {
+      "tuile": "fenetre",
+      "solide": true,
+      "bloqueVue": false,
+      "cassable": true
+    },
+    "D": {
+      "tuile": "porte_fermee",
+      "porte": true
+    },
+    "E": {
+      "tuile": "entree_vitree",
+      "porte": true,
+      "bloqueVue": false
+    },
+    "X": {
+      "tuile": "porte_blindee",
+      "porte": true,
+      "verrouillee": true
+    },
+    "B": {
+      "tuile": "porte_service",
+      "porte": true,
+      "verrouillee": true
+    },
+    "K": {
+      "tuile": "comptoir",
+      "solide": true,
+      "bloqueVue": false,
+      "couverture": "haute"
+    },
+    "P": {
+      "tuile": "sol_parquet",
+      "solide": false,
+      "zone": "Salle de réunion"
+    },
+    "M": {
+      "tuile": "sol_marbre",
+      "solide": false,
+      "zone": "Hall"
+    },
+    "N": {
+      "tuile": "sol_moquette_grise",
+      "solide": false,
+      "zone": "Open space"
+    },
+    "T": {
+      "tuile": "sol_carrelage",
+      "solide": false,
+      "zone": "Salle des serveurs"
+    },
+    "O": {
+      "tuile": "sol_bois",
+      "solide": false,
+      "zone": "Bureau du PDG"
+    },
+    "R": {
+      "tuile": "sol_carrelage_cuisine",
+      "solide": false,
+      "zone": "Cafétéria"
+    },
+    "S": {
+      "tuile": "sol_beton",
+      "solide": false,
+      "zone": "Couloir de service"
+    }
+  },
+  "objets": [
+    {
+      "type": "table_reunion",
+      "x": 6,
+      "y": 6,
+      "rot": 90,
+      "couverture": "basse"
+    },
+    {
+      "type": "chaise",
+      "x": 4.9,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "type": "chaise",
+      "x": 7.1,
+      "y": 5,
+      "rot": 180
+    },
+    {
+      "type": "chaise",
+      "x": 4.9,
+      "y": 6.2,
+      "rot": 0
+    },
+    {
+      "type": "chaise",
+      "x": 7.1,
+      "y": 6.2,
+      "rot": 180
+    },
+    {
+      "type": "chaise",
+      "x": 4.9,
+      "y": 7.4,
+      "rot": 0
+    },
+    {
+      "type": "chaise",
+      "x": 7.1,
+      "y": 7.4,
+      "rot": 180
+    },
+    {
+      "type": "ecrans_securite",
+      "x": 6,
+      "y": 2.45,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "plante",
+      "x": 2.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "type": "plante",
+      "x": 9.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "type": "armoire_classeur",
+      "x": 2.4,
+      "y": 9.2,
+      "rot": 90,
+      "couverture": "basse"
+    },
+    {
+      "type": "canape",
+      "x": 2.5,
+      "y": 12.5,
+      "rot": 90,
+      "couverture": "basse"
+    },
+    {
+      "type": "table_basse",
+      "x": 3.6,
+      "y": 12.5,
+      "rot": 90,
+      "couverture": "basse"
+    },
+    {
+      "type": "plante",
+      "x": 2.5,
+      "y": 16.4,
+      "rot": 0
+    },
+    {
+      "type": "plante",
+      "x": 9.5,
+      "y": 16.4,
+      "rot": 0
+    },
+    {
+      "type": "pilier",
+      "x": 4,
+      "y": 15.3,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "pilier",
+      "x": 7.8,
+      "y": 15.3,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "poste_guichet",
+      "x": 7,
+      "y": 13.4,
+      "rot": 0
+    },
+    {
+      "type": "bureau",
+      "x": 13,
+      "y": 3.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "chaise",
+      "x": 13,
+      "y": 4.5,
+      "rot": 90
+    },
+    {
+      "type": "bureau",
+      "x": 16.5,
+      "y": 3.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "chaise",
+      "x": 16.5,
+      "y": 4.5,
+      "rot": 90
+    },
+    {
+      "type": "bureau",
+      "x": 20,
+      "y": 3.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "chaise",
+      "x": 20,
+      "y": 4.5,
+      "rot": 90
+    },
+    {
+      "type": "bureau",
+      "x": 13,
+      "y": 7,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "chaise",
+      "x": 13,
+      "y": 7.9,
+      "rot": 90
+    },
+    {
+      "type": "bureau",
+      "x": 16.5,
+      "y": 7,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "chaise",
+      "x": 16.5,
+      "y": 7.9,
+      "rot": 90
+    },
+    {
+      "type": "bureau",
+      "x": 20,
+      "y": 7,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "chaise",
+      "x": 20,
+      "y": 7.9,
+      "rot": 90
+    },
+    {
+      "type": "bureau",
+      "x": 13,
+      "y": 10.4,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "chaise",
+      "x": 13,
+      "y": 11.3,
+      "rot": 90
+    },
+    {
+      "type": "bureau",
+      "x": 16.5,
+      "y": 10.4,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "chaise",
+      "x": 16.5,
+      "y": 11.3,
+      "rot": 90
+    },
+    {
+      "type": "bureau",
+      "x": 20,
+      "y": 10.4,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "chaise",
+      "x": 20,
+      "y": 11.3,
+      "rot": 90
+    },
+    {
+      "type": "armoire_classeur",
+      "x": 23.5,
+      "y": 2.3,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "plante",
+      "x": 11.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "type": "serveur",
+      "x": 11.6,
+      "y": 8.7,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "pilier",
+      "x": 18.2,
+      "y": 8.7,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "serveur",
+      "x": 26,
+      "y": 2.6,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "serveur",
+      "x": 27,
+      "y": 2.6,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "serveur",
+      "x": 28,
+      "y": 2.6,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "serveur",
+      "x": 29.3,
+      "y": 2.6,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "serveur",
+      "x": 26.5,
+      "y": 5.7,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "serveur",
+      "x": 27.5,
+      "y": 5.7,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "serveur",
+      "x": 28.5,
+      "y": 5.7,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "bureau",
+      "x": 27.5,
+      "y": 11.5,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "chaise",
+      "x": 27.5,
+      "y": 10.7,
+      "rot": 90
+    },
+    {
+      "type": "canape",
+      "x": 27.5,
+      "y": 15.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "table_basse",
+      "x": 27.5,
+      "y": 14.4,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "etagere",
+      "x": 29.7,
+      "y": 12.5,
+      "rot": 90,
+      "couverture": "haute"
+    },
+    {
+      "type": "plante",
+      "x": 25.5,
+      "y": 16.5,
+      "rot": 0
+    },
+    {
+      "type": "palette_billets",
+      "x": 26,
+      "y": 9.6,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "plan_travail",
+      "x": 13,
+      "y": 14.35,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "distributeur",
+      "x": 16.6,
+      "y": 14.45,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "table_basse",
+      "x": 13,
+      "y": 16,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "table_basse",
+      "x": 15.6,
+      "y": 16,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "fontaine",
+      "x": 11.3,
+      "y": 16.6,
+      "rot": 0
+    },
+    {
+      "type": "palette_caisses",
+      "x": 20,
+      "y": 14.6,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "caisse",
+      "x": 23.3,
+      "y": 14.5,
+      "rot": 0,
+      "couverture": "basse"
+    },
+    {
+      "type": "poubelle",
+      "x": 19.5,
+      "y": 16.5,
+      "rot": 0
+    },
+    {
+      "type": "voiture_civile",
+      "x": 32.3,
+      "y": 4,
+      "rot": 90,
+      "couverture": "haute"
+    },
+    {
+      "type": "voiture_civile",
+      "x": 32.3,
+      "y": 8.5,
+      "rot": 90,
+      "couverture": "haute"
+    },
+    {
+      "type": "fourgon_braqueurs",
+      "x": 32.2,
+      "y": 13.5,
+      "rot": 90,
+      "couverture": "haute"
+    },
+    {
+      "type": "voiture_police",
+      "x": 6,
+      "y": 21,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "voiture_police",
+      "x": 14.5,
+      "y": 21,
+      "rot": 6,
+      "couverture": "haute"
+    },
+    {
+      "type": "fourgon_swat",
+      "x": 24,
+      "y": 21,
+      "rot": 0,
+      "couverture": "haute"
+    },
+    {
+      "type": "barriere",
+      "x": 11,
+      "y": 18.3,
+      "rot": 0
+    },
+    {
+      "type": "barriere",
+      "x": 27,
+      "y": 18.3,
+      "rot": 0
+    },
+    {
+      "type": "cone",
+      "x": 19,
+      "y": 18.5,
+      "rot": 0
+    },
+    {
+      "type": "cone",
+      "x": 19.7,
+      "y": 18.6,
+      "rot": 0
+    },
+    {
+      "type": "lampadaire",
+      "x": 1,
+      "y": 18.9,
+      "rot": 0
+    },
+    {
+      "type": "lampadaire",
+      "x": 16,
+      "y": 18.9,
+      "rot": 0
+    },
+    {
+      "type": "lampadaire",
+      "x": 29.5,
+      "y": 18.9,
+      "rot": 0
+    }
+  ],
+  "apparitions": {
+    "police": [
+      {
+        "id": "chef",
+        "x": 3.5,
+        "y": 18.7,
+        "rot": -90
+      },
+      {
+        "id": "assaut",
+        "x": 4.5,
+        "y": 18.7,
+        "rot": -90
+      },
+      {
+        "id": "tireur_elite",
+        "x": 5.5,
+        "y": 18.7,
+        "rot": -90
+      },
+      {
+        "id": "bouclier",
+        "x": 6.5,
+        "y": 18.7,
+        "rot": -90
+      },
+      {
+        "id": "medecin",
+        "x": 3.5,
+        "y": 19.4,
+        "rot": -90
+      },
+      {
+        "id": "technicien",
+        "x": 4.5,
+        "y": 19.4,
+        "rot": -90
+      },
+      {
+        "id": "negociateur",
+        "x": 5.5,
+        "y": 19.4,
+        "rot": -90
+      },
+      {
+        "id": "maitre_chien",
+        "x": 6.5,
+        "y": 19.4,
+        "rot": -90
+      }
+    ],
+    "ennemis": [
+      {
+        "id": "braqueur_pistolet",
+        "x": 9,
+        "y": 14.8,
+        "rot": 180,
+        "nom": "Guetteur du hall"
+      },
+      {
+        "id": "braqueur_pompe",
+        "x": 3.6,
+        "y": 4.5,
+        "rot": 0,
+        "nom": "Gardien de la réunion"
+      },
+      {
+        "id": "braqueur_fusil",
+        "x": 12,
+        "y": 5.6,
+        "rot": 0,
+        "nom": "Homme de main de l'open space",
+        "patrouille": [
+          [
+            12,
+            5.6
+          ],
+          [
+            23,
+            5.6
+          ],
+          [
+            23,
+            9.1
+          ],
+          [
+            12,
+            9.1
+          ]
+        ]
+      },
+      {
+        "id": "tireur_ennemi",
+        "x": 22.3,
+        "y": 3.2,
+        "rot": 180,
+        "nom": "Tireur près des serveurs"
+      },
+      {
+        "id": "braqueur_pistolet",
+        "x": 14.5,
+        "y": 9,
+        "rot": -90,
+        "nom": "Homme de main armé"
+      },
+      {
+        "id": "mitrailleur",
+        "x": 27.5,
+        "y": 4.2,
+        "rot": 180,
+        "nom": "Garde des serveurs"
+      },
+      {
+        "id": "chef_gang",
+        "x": 26.5,
+        "y": 13.2,
+        "rot": 180,
+        "nom": "Le Comptable"
+      },
+      {
+        "id": "braqueur_pistolet",
+        "x": 15,
+        "y": 15.2,
+        "rot": -90,
+        "nom": "Guetteur de la cafétéria"
+      }
+    ],
+    "civils": [
+      {
+        "id": "otage",
+        "x": 3,
+        "y": 7,
+        "rot": 0,
+        "nom": "Employée"
+      },
+      {
+        "id": "otage",
+        "x": 3.4,
+        "y": 8.3,
+        "rot": 0,
+        "nom": "Employé"
+      },
+      {
+        "id": "employe",
+        "x": 18.1,
+        "y": 11.6,
+        "rot": -90,
+        "nom": "Assistante"
+      },
+      {
+        "id": "employe",
+        "x": 12,
+        "y": 12.3,
+        "rot": -90,
+        "nom": "Stagiaire"
+      },
+      {
+        "id": "directeur",
+        "x": 12,
+        "y": 15.3,
+        "rot": 0,
+        "nom": "Directrice informatique",
+        "code": true
+      },
+      {
+        "id": "vigile",
+        "x": 7.5,
+        "y": 12.4,
+        "rot": 90,
+        "nom": "Agent de sécurité"
+      }
+    ]
+  },
+  "objectifs": [
+    {
+      "type": "sauver_otages",
+      "texte": "Libérer les employés"
+    },
+    {
+      "type": "arreter",
+      "cible": "chef_gang",
+      "texte": "Arrêter le Comptable"
+    },
+    {
+      "type": "securiser",
+      "zone": "Salle des serveurs",
+      "x": 27.5,
+      "y": 4.5,
+      "texte": "Sécuriser la salle des serveurs"
+    }
+  ]
+}

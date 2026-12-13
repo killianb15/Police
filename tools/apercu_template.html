@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unité d'intervention : assets</title>
+<style>
+  :root { --bg:#0f141c; --panel:#18202c; --line:#2a3546; --txt:#e6ebf2; --mut:#8c98a9; --acc:#f2c14e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.5 system-ui, "Segoe UI", sans-serif; }
+  header { padding:28px 32px 8px; max-width:1400px; margin:auto; }
+  h1 { margin:0 0 4px; font-size:28px; letter-spacing:.5px; }
+  header p { margin:0; color:var(--mut); }
+  nav { position:sticky; top:0; z-index:5; background:rgba(15,20,28,.94); backdrop-filter: blur(6px); border-bottom:1px solid var(--line); }
+  nav div { max-width:1400px; margin:auto; padding:10px 32px; display:flex; gap:6px; flex-wrap:wrap; }
+  nav a { color:var(--txt); text-decoration:none; padding:5px 12px; border-radius:999px; background:var(--panel); border:1px solid var(--line); font-size:14px; }
+  nav a:hover { border-color:var(--acc); }
+  main { max-width:1400px; margin:auto; padding:8px 32px 60px; }
+  section { margin-top:36px; }
+  h2 { font-size:21px; margin:0 0 4px; }
+  .sub { color:var(--mut); margin:0 0 16px; font-size:14px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+  .card .top { display:flex; gap:12px; align-items:center; }
+  .stage { width:128px; height:128px; flex:none; border-radius:10px; background:#e2dccd; background-image:linear-gradient(#d6cfbf 1px,transparent 1px),linear-gradient(90deg,#d6cfbf 1px,transparent 1px); background-size:32px 32px; display:grid; place-items:center; }
+  .stage img { width:128px; height:128px; }
+  .card h3 { margin:0; font-size:17px; display:flex; align-items:center; gap:8px; }
+  .card h3 img { width:26px; height:26px; }
+  .card .role { color:var(--mut); font-size:13px; margin:2px 0 0; }
+  .card .arme { font-size:13px; margin-top:4px; }
+  .tag { display:inline-block; width:10px; height:10px; border-radius:3px; }
+  .btns { display:flex; gap:5px; flex-wrap:wrap; }
+  .btns button { background:#222c3b; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:3px 9px; font-size:13px; cursor:pointer; }
+  .btns button.on { background:var(--acc); color:#1a1a1a; border-color:var(--acc); }
+  .strip { display:flex; gap:3px; flex-wrap:wrap; }
+  .strip img { width:40px; height:40px; background:#cfc8b8; border-radius:4px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; }
+  .item { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px; text-align:center; font-size:12.5px; color:var(--mut); display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .item .pic { width:100%; height:96px; display:grid; place-items:center; border-radius:6px; background:#c9c2b2; }
+  .item.dark .pic { background:#2a3240; }
+  .item img { max-width:100%; max-height:92px; }
+  .item b { color:var(--txt); font-weight:600; }
+  .mapwrap { position:relative; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .mapwrap > img { display:block; width:100%; }
+  .mapwrap .u { position:absolute; width:calc(100% * 64 / 2048); aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none; }
+  .mapctl { display:flex; gap:16px; align-items:center; margin-bottom:10px; font-size:14px; flex-wrap:wrap; }
+  .mapctl label { display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; color:var(--mut); font-size:13px; margin-top:10px; }
+  .legend span { display:flex; gap:6px; align-items:center; }
+  code { background:#222c3b; padding:1px 6px; border-radius:4px; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Unité d'intervention : planche d'assets</h1>
+  <p>Jeu tactique vu de haut. Tous les sprites regardent vers la droite (angle 0). Tuiles de 64 px. Format SVG vectoriel.</p>
+</header>
+<nav><div>
+  <a href="#equipe">Équipe</a><a href="#ennemis">Ennemis</a><a href="#civils">Civils</a><a href="#carte">Carte : la banque</a>
+  <a href="#armes">Armes</a><a href="#tuiles">Tuiles</a><a href="#objets">Objets</a><a href="#effets">Effets</a><a href="#ui">Interface</a>
+</div></nav>
+<main>
+  <section id="equipe"><h2>L'équipe d'intervention (8 + chien)</h2><p class="sub">Couleur d'épaulettes = spécialité. Animations : repos, marche, tir, à terre (blessé).</p><div class="cards" id="c-police"></div></section>
+  <section id="ennemis"><h2>Les braqueurs</h2><p class="sub">Animations : repos, marche, tir, reddition (mains sur la tête, arme au sol), à terre.</p><div class="cards" id="c-ennemis"></div></section>
+  <section id="civils"><h2>Les civils</h2><p class="sub">Animations : repos, marche, panique (mains sur la tête), à terre.</p><div class="cards" id="c-civils"></div></section>
+  <section id="carte"><h2>Carte : la Banque Centrale</h2><p class="sub">32 × 22 tuiles (2048 × 1408 px). Hall, guichets, salle forte, bureau du directeur, salle de sécurité, couloir de service et rue.</p>
+    <div class="mapctl"><label><input type="checkbox" id="showUnits" checked> Afficher les positions de départ</label><label><input type="checkbox" id="showObj" checked> Afficher les objets</label></div>
+    <div class="mapwrap" id="map"></div>
+    <div class="legend"><span><i class="tag" style="background:#4ea8de"></i>Police (départ dans la rue)</span><span><i class="tag" style="background:#e63946"></i>Braqueurs</span><span><i class="tag" style="background:#e9c46a"></i>Otages et employés</span></div>
+  </section>
+  <section id="armes"><h2>Armes et équipement</h2><p class="sub">Icônes de profil pour l'interface. Les armes tenues en main sont dessinées vues de haut dans les sprites.</p><div class="grid" id="g-armes"></div></section>
+  <section id="tuiles"><h2>Tuiles</h2><p class="sub">Sols, murs auto-tuilés (16 variantes, index = N·1 + E·2 + S·4 + O·8), portes et fenêtres (horizontales ; tourner de 90° si le mur est vertical).</p><div class="grid" id="g-tuiles"></div></section>
+  <section id="objets"><h2>Objets et décor</h2><p class="sub">Mobilier, butin, véhicules. Ils servent aussi de couverture (indiquée dans <code>banque.json</code>).</p><div class="grid" id="g-objets"></div></section>
+  <section id="effets"><h2>Effets</h2><p class="sub">Tirs, sang, grenades, explosions (les animations défilent).</p><div class="grid" id="g-effets"></div></section>
+  <section id="ui"><h2>Interface</h2><p class="sub">Icônes de spécialité, ordres à donner à l'équipe, marqueurs sur la carte.</p><div class="grid" id="g-ui"></div></section>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const F = DATA.files, M = DATA.manifest;
+const url = {};
+for (const k in F) url[k] = URL.createObjectURL(new Blob([F[k]], { type: 'image/svg+xml' }));
+const U = p => url[p.replace(/^assets\//, '')];
+const el = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); Object.assign(e, attrs); if (html) e.innerHTML = html; return e; };
+const LABELS = { repos: 'Repos', marche: 'Marche', tir: 'Tir', aterre: 'À terre', reddition: 'Reddition', panique: 'Panique', attaque: 'Attaque' };
+const SPEED = { repos: 600, marche: 150, tir: 90, attaque: 140, aterre: 1000, reddition: 1000, panique: 1000 };
+const animators = [];
+
+function card(id, container) {
+  const info = M.personnages[id]; const dir = info.dossier.replace(/^assets\//, '');
+  const c = el('div', { className: 'card' });
+  const spec = url[`ui/specialites/${id}.svg`];
+  c.innerHTML = `<div class="top"><div class="stage"><img alt=""></div><div>
+    <h3>${spec ? `<img src="${spec}" alt="">` : `<i class="tag" style="background:${info.accent || '#888'}"></i>`}${info.nom}</h3>
+    <p class="role">${info.role || ''}</p>${info.arme ? `<div class="arme">Arme : <b>${info.arme}</b></div>` : ''}</div></div>
+    <div class="btns"></div><div class="strip"></div>`;
+  const img = c.querySelector('.stage img'), btns = c.querySelector('.btns'), strip = c.querySelector('.strip');
+  const st = { anim: 'marche', i: 0, t: 0 };
+  if (!info.animations.marche) st.anim = 'repos';
+  for (const a of Object.keys(info.animations)) {
+    const b = el('button', { textContent: LABELS[a] || a });
+    b.onclick = () => { st.anim = a; st.i = 0; [...btns.children].forEach(x => x.classList.toggle('on', x === b)); };
+    if (a === st.anim) b.classList.add('on');
+    btns.append(b);
+    for (const f of info.animations[a]) strip.append(el('img', { src: url[`${dir}${f}.svg`], title: f, alt: f }));
+  }
+  animators.push(dt => {
+    st.t += dt; const fr = info.animations[st.anim];
+    if (st.t > SPEED[st.anim]) { st.t = 0; st.i = (st.i + 1) % fr.length; }
+    const src = url[`${dir}${fr[st.i % fr.length]}.svg`]; if (img.src !== src) img.src = src;
+  });
+  container.append(c);
+}
+DATA.police.concat(['chien_k9']).forEach(id => card(id, document.getElementById('c-police')));
+DATA.ennemis.forEach(id => card(id, document.getElementById('c-ennemis')));
+DATA.civils.forEach(id => card(id, document.getElementById('c-civils')));
+
+function item(container, src, title, sub, dark) {
+  const d = el('div', { className: 'item' + (dark ? ' dark' : '') });
+  d.innerHTML = `<div class="pic"><img src="${src}" alt=""></div><b>${title}</b>${sub ? `<span>${sub}</span>` : ''}`;
+  container.append(d); return d.querySelector('img');
+}
+for (const [id, a] of Object.entries(M.armes)) item(document.getElementById('g-armes'), U(a.fichier), a.nom, id + '.svg');
+const gt = document.getElementById('g-tuiles');
+for (const [id, t] of Object.entries(M.tuiles)) {
+  if (id === 'murs') { for (let m = 0; m < 16; m++) item(gt, url[`tuiles/murs/mur_${m}.svg`], `Mur ${m}`, `mur_${m}.svg`); continue; }
+  item(gt, U(t.fichier), t.nom, t.fichier.split('/').pop());
+}
+for (const [id, o] of Object.entries(M.objets)) item(document.getElementById('g-objets'), U(o.fichier), o.nom, `${o.w}×${o.h}`);
+for (const [id, e] of Object.entries(M.effets)) {
+  const img = item(document.getElementById('g-effets'), U(e.images[0]), e.nom, e.images.length > 1 ? `${e.images.length} images` : '', true);
+  if (e.images.length > 1) { let i = 0, t = 0; animators.push(dt => { t += dt; if (t > 160) { t = 0; i = (i + 1) % (e.images.length + 2); img.src = U(e.images[Math.min(i, e.images.length - 1)]); } }); }
+}
+for (const [id, u] of Object.entries(M.ui)) item(document.getElementById('g-ui'), U(u.fichier), u.nom, '', true);
+
+// carte
+const map = document.getElementById('map');
+const mapImg = el('img', { alt: 'Carte de la banque' }); map.append(mapImg);
+const units = [];
+const place = (id, dir, s, col) => {
+  const r = el('img', { className: 'u', src: url[`personnages/${dir}/${id}/repos_1.svg`] });
+  r.style.left = (s.x * 64 / 2048 * 100) + '%'; r.style.top = (s.y * 64 / 1408 * 100) + '%';
+  r.style.transform = `translate(-50%,-50%) rotate(${s.rot}deg)`; r.style.filter = `drop-shadow(0 0 3px ${col})`;
+  map.append(r); units.push(r);
+};
+DATA.spawns.police.forEach(s => place(s.id, 'police', s, '#4ea8de'));
+DATA.spawns.ennemis.forEach(s => place(s.id, 'ennemis', s, '#e63946'));
+DATA.spawns.civils.forEach(s => place(s.id, 'civils', s, '#e9c46a'));
+const setMap = () => { mapImg.src = url[document.getElementById('showObj').checked ? 'cartes/banque/banque_complete.svg' : 'cartes/banque/banque_base.svg']; units.forEach(u => u.style.display = document.getElementById('showUnits').checked ? '' : 'none'); };
+document.getElementById('showObj').onchange = setMap; document.getElementById('showUnits').onchange = setMap; setMap();
+
+let last = performance.now();
+(function loop(now) { const dt = now - last; last = now; animators.forEach(f => f(dt)); requestAnimationFrame(loop); })(last);
+</script>
+</body>
+</html>

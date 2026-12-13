@@ -1,0 +1,1437 @@
+{
+  "convention": "Y vers le haut, unités en mètres. Personnages orientés vers +Z. 1 tuile de la carte 2D = 1,25 m.",
+  "personnages": {
+    "chef": {
+      "nom": "Chef d'équipe",
+      "camp": "police",
+      "arme": "carabine",
+      "fichier": "assets3d/personnages/police/chef.glb",
+      "miniature": "assets3d/miniatures/personnages/chef.png",
+      "portrait": "assets3d/portraits/chef.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "viser",
+          "duree": 1
+        },
+        {
+          "nom": "tir",
+          "duree": 0.25
+        },
+        {
+          "nom": "marche_visee",
+          "duree": 1
+        },
+        {
+          "nom": "enfoncer",
+          "duree": 0.9
+        },
+        {
+          "nom": "lancer",
+          "duree": 0.8
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        }
+      ]
+    },
+    "assaut": {
+      "nom": "Assaut",
+      "camp": "police",
+      "arme": "pm",
+      "fichier": "assets3d/personnages/police/assaut.glb",
+      "miniature": "assets3d/miniatures/personnages/assaut.png",
+      "portrait": "assets3d/portraits/assaut.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "viser",
+          "duree": 1
+        },
+        {
+          "nom": "tir",
+          "duree": 0.25
+        },
+        {
+          "nom": "marche_visee",
+          "duree": 1
+        },
+        {
+          "nom": "enfoncer",
+          "duree": 0.9
+        },
+        {
+          "nom": "lancer",
+          "duree": 0.8
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        }
+      ]
+    },
+    "tireur_elite": {
+      "nom": "Tireur d'élite",
+      "camp": "police",
+      "arme": "precision",
+      "fichier": "assets3d/personnages/police/tireur_elite.glb",
+      "miniature": "assets3d/miniatures/personnages/tireur_elite.png",
+      "portrait": "assets3d/portraits/tireur_elite.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "viser",
+          "duree": 1
+        },
+        {
+          "nom": "tir",
+          "duree": 0.25
+        },
+        {
+          "nom": "marche_visee",
+          "duree": 1
+        },
+        {
+          "nom": "enfoncer",
+          "duree": 0.9
+        },
+        {
+          "nom": "lancer",
+          "duree": 0.8
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        }
+      ]
+    },
+    "bouclier": {
+      "nom": "Bouclier",
+      "camp": "police",
+      "arme": "pistolet",
+      "fichier": "assets3d/personnages/police/bouclier.glb",
+      "miniature": "assets3d/miniatures/personnages/bouclier.png",
+      "portrait": "assets3d/portraits/bouclier.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "viser",
+          "duree": 1
+        },
+        {
+          "nom": "tir",
+          "duree": 0.25
+        },
+        {
+          "nom": "marche_visee",
+          "duree": 1
+        },
+        {
+          "nom": "enfoncer",
+          "duree": 0.9
+        },
+        {
+          "nom": "lancer",
+          "duree": 0.8
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        }
+      ]
+    },
+    "medecin": {
+      "nom": "Médecin",
+      "camp": "police",
+      "arme": "pistolet",
+      "fichier": "assets3d/personnages/police/medecin.glb",
+      "miniature": "assets3d/miniatures/personnages/medecin.png",
+      "portrait": "assets3d/portraits/medecin.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "viser",
+          "duree": 1
+        },
+        {
+          "nom": "tir",
+          "duree": 0.25
+        },
+        {
+          "nom": "marche_visee",
+          "duree": 1
+        },
+        {
+          "nom": "enfoncer",
+          "duree": 0.9
+        },
+        {
+          "nom": "lancer",
+          "duree": 0.8
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        }
+      ]
+    },
+    "technicien": {
+      "nom": "Démineur / Technicien",
+      "camp": "police",
+      "arme": "pompe",
+      "fichier": "assets3d/personnages/police/technicien.glb",
+      "miniature": "assets3d/miniatures/personnages/technicien.png",
+      "portrait": "assets3d/portraits/technicien.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "viser",
+          "duree": 1
+        },
+        {
+          "nom": "tir",
+          "duree": 0.25
+        },
+        {
+          "nom": "marche_visee",
+          "duree": 1
+        },
+        {
+          "nom": "enfoncer",
+          "duree": 0.9
+        },
+        {
+          "nom": "lancer",
+          "duree": 0.8
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        }
+      ]
+    },
+    "negociateur": {
+      "nom": "Négociateur",
+      "camp": "police",
+      "arme": "pistolet",
+      "fichier": "assets3d/personnages/police/negociateur.glb",
+      "miniature": "assets3d/miniatures/personnages/negociateur.png",
+      "portrait": "assets3d/portraits/negociateur.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "viser",
+          "duree": 1
+        },
+        {
+          "nom": "tir",
+          "duree": 0.25
+        },
+        {
+          "nom": "marche_visee",
+          "duree": 1
+        },
+        {
+          "nom": "enfoncer",
+          "duree": 0.9
+        },
+        {
+          "nom": "lancer",
+          "duree": 0.8
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        }
+      ]
+    },
+    "maitre_chien": {
+      "nom": "Maître-chien (K9)",
+      "camp": "police",
+      "arme": "pistolet",
+      "fichier": "assets3d/personnages/police/maitre_chien.glb",
+      "miniature": "assets3d/miniatures/personnages/maitre_chien.png",
+      "portrait": "assets3d/portraits/maitre_chien.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "viser",
+          "duree": 1
+        },
+        {
+          "nom": "tir",
+          "duree": 0.25
+        },
+        {
+          "nom": "marche_visee",
+          "duree": 1
+        },
+        {
+          "nom": "enfoncer",
+          "duree": 0.9
+        },
+        {
+          "nom": "lancer",
+          "duree": 0.8
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        }
+      ]
+    },
+    "chien_k9": {
+      "nom": "Chien K9",
+      "camp": "police",
+      "arme": null,
+      "fichier": "assets3d/personnages/police/chien_k9.glb",
+      "miniature": "assets3d/miniatures/personnages/chien_k9.png",
+      "portrait": "assets3d/portraits/chien_k9.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 0.8
+        },
+        {
+          "nom": "course",
+          "duree": 0.45
+        },
+        {
+          "nom": "attaque",
+          "duree": 0.8
+        },
+        {
+          "nom": "aterre",
+          "duree": 1
+        }
+      ]
+    },
+    "braqueur_pistolet": {
+      "nom": "Braqueur (pistolet)",
+      "camp": "ennemis",
+      "arme": "pistolet",
+      "fichier": "assets3d/personnages/ennemis/braqueur_pistolet.glb",
+      "miniature": "assets3d/miniatures/personnages/braqueur_pistolet.png",
+      "portrait": "assets3d/portraits/braqueur_pistolet.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "viser",
+          "duree": 1
+        },
+        {
+          "nom": "tir",
+          "duree": 0.25
+        },
+        {
+          "nom": "marche_visee",
+          "duree": 1
+        },
+        {
+          "nom": "enfoncer",
+          "duree": 0.9
+        },
+        {
+          "nom": "lancer",
+          "duree": 0.8
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        },
+        {
+          "nom": "reddition",
+          "duree": 1.4
+        },
+        {
+          "nom": "menotte",
+          "duree": 0.8
+        }
+      ]
+    },
+    "braqueur_pompe": {
+      "nom": "Braqueur (fusil à pompe)",
+      "camp": "ennemis",
+      "arme": "pompe_scie",
+      "fichier": "assets3d/personnages/ennemis/braqueur_pompe.glb",
+      "miniature": "assets3d/miniatures/personnages/braqueur_pompe.png",
+      "portrait": "assets3d/portraits/braqueur_pompe.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "viser",
+          "duree": 1
+        },
+        {
+          "nom": "tir",
+          "duree": 0.25
+        },
+        {
+          "nom": "marche_visee",
+          "duree": 1
+        },
+        {
+          "nom": "enfoncer",
+          "duree": 0.9
+        },
+        {
+          "nom": "lancer",
+          "duree": 0.8
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        },
+        {
+          "nom": "reddition",
+          "duree": 1.4
+        },
+        {
+          "nom": "menotte",
+          "duree": 0.8
+        }
+      ]
+    },
+    "braqueur_fusil": {
+      "nom": "Braqueur (fusil d'assaut)",
+      "camp": "ennemis",
+      "arme": "ak",
+      "fichier": "assets3d/personnages/ennemis/braqueur_fusil.glb",
+      "miniature": "assets3d/miniatures/personnages/braqueur_fusil.png",
+      "portrait": "assets3d/portraits/braqueur_fusil.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "viser",
+          "duree": 1
+        },
+        {
+          "nom": "tir",
+          "duree": 0.25
+        },
+        {
+          "nom": "marche_visee",
+          "duree": 1
+        },
+        {
+          "nom": "enfoncer",
+          "duree": 0.9
+        },
+        {
+          "nom": "lancer",
+          "duree": 0.8
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        },
+        {
+          "nom": "reddition",
+          "duree": 1.4
+        },
+        {
+          "nom": "menotte",
+          "duree": 0.8
+        }
+      ]
+    },
+    "mitrailleur": {
+      "nom": "Lourd (mitrailleuse)",
+      "camp": "ennemis",
+      "arme": "mitrailleuse",
+      "fichier": "assets3d/personnages/ennemis/mitrailleur.glb",
+      "miniature": "assets3d/miniatures/personnages/mitrailleur.png",
+      "portrait": "assets3d/portraits/mitrailleur.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "viser",
+          "duree": 1
+        },
+        {
+          "nom": "tir",
+          "duree": 0.25
+        },
+        {
+          "nom": "marche_visee",
+          "duree": 1
+        },
+        {
+          "nom": "enfoncer",
+          "duree": 0.9
+        },
+        {
+          "nom": "lancer",
+          "duree": 0.8
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        },
+        {
+          "nom": "reddition",
+          "duree": 1.4
+        },
+        {
+          "nom": "menotte",
+          "duree": 0.8
+        }
+      ]
+    },
+    "tireur_ennemi": {
+      "nom": "Tireur embusqué",
+      "camp": "ennemis",
+      "arme": "chasse",
+      "fichier": "assets3d/personnages/ennemis/tireur_ennemi.glb",
+      "miniature": "assets3d/miniatures/personnages/tireur_ennemi.png",
+      "portrait": "assets3d/portraits/tireur_ennemi.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "viser",
+          "duree": 1
+        },
+        {
+          "nom": "tir",
+          "duree": 0.25
+        },
+        {
+          "nom": "marche_visee",
+          "duree": 1
+        },
+        {
+          "nom": "enfoncer",
+          "duree": 0.9
+        },
+        {
+          "nom": "lancer",
+          "duree": 0.8
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        },
+        {
+          "nom": "reddition",
+          "duree": 1.4
+        },
+        {
+          "nom": "menotte",
+          "duree": 0.8
+        }
+      ]
+    },
+    "chef_gang": {
+      "nom": "Chef du gang",
+      "camp": "ennemis",
+      "arme": "revolver_or",
+      "fichier": "assets3d/personnages/ennemis/chef_gang.glb",
+      "miniature": "assets3d/miniatures/personnages/chef_gang.png",
+      "portrait": "assets3d/portraits/chef_gang.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "viser",
+          "duree": 1
+        },
+        {
+          "nom": "tir",
+          "duree": 0.25
+        },
+        {
+          "nom": "marche_visee",
+          "duree": 1
+        },
+        {
+          "nom": "enfoncer",
+          "duree": 0.9
+        },
+        {
+          "nom": "lancer",
+          "duree": 0.8
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        },
+        {
+          "nom": "reddition",
+          "duree": 1.4
+        },
+        {
+          "nom": "menotte",
+          "duree": 0.8
+        }
+      ]
+    },
+    "otage": {
+      "nom": "Otage (cliente)",
+      "camp": "civils",
+      "arme": null,
+      "fichier": "assets3d/personnages/civils/otage.glb",
+      "miniature": "assets3d/miniatures/personnages/otage.png",
+      "portrait": "assets3d/portraits/otage.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        },
+        {
+          "nom": "reddition",
+          "duree": 1.4
+        },
+        {
+          "nom": "menotte",
+          "duree": 0.8
+        },
+        {
+          "nom": "panique",
+          "duree": 1.2
+        }
+      ]
+    },
+    "employe": {
+      "nom": "Employé de banque",
+      "camp": "civils",
+      "arme": null,
+      "fichier": "assets3d/personnages/civils/employe.glb",
+      "miniature": "assets3d/miniatures/personnages/employe.png",
+      "portrait": "assets3d/portraits/employe.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        },
+        {
+          "nom": "reddition",
+          "duree": 1.4
+        },
+        {
+          "nom": "menotte",
+          "duree": 0.8
+        },
+        {
+          "nom": "panique",
+          "duree": 1.2
+        }
+      ]
+    },
+    "directeur": {
+      "nom": "Directeur de la banque",
+      "camp": "civils",
+      "arme": null,
+      "fichier": "assets3d/personnages/civils/directeur.glb",
+      "miniature": "assets3d/miniatures/personnages/directeur.png",
+      "portrait": "assets3d/portraits/directeur.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        },
+        {
+          "nom": "reddition",
+          "duree": 1.4
+        },
+        {
+          "nom": "menotte",
+          "duree": 0.8
+        },
+        {
+          "nom": "panique",
+          "duree": 1.2
+        }
+      ]
+    },
+    "vigile": {
+      "nom": "Agent de sécurité",
+      "camp": "civils",
+      "arme": null,
+      "fichier": "assets3d/personnages/civils/vigile.glb",
+      "miniature": "assets3d/miniatures/personnages/vigile.png",
+      "portrait": "assets3d/portraits/vigile.png",
+      "animations": [
+        {
+          "nom": "repos",
+          "duree": 2
+        },
+        {
+          "nom": "marche",
+          "duree": 1
+        },
+        {
+          "nom": "course",
+          "duree": 0.66
+        },
+        {
+          "nom": "interagir",
+          "duree": 1.2
+        },
+        {
+          "nom": "etourdi",
+          "duree": 1.2
+        },
+        {
+          "nom": "aterre",
+          "duree": 1.1
+        },
+        {
+          "nom": "reddition",
+          "duree": 1.4
+        },
+        {
+          "nom": "menotte",
+          "duree": 0.8
+        },
+        {
+          "nom": "panique",
+          "duree": 1.2
+        }
+      ]
+    }
+  },
+  "armes": {
+    "carabine": {
+      "nom": "Carabine",
+      "fichier": "assets3d/armes/carabine.glb",
+      "miniature": "assets3d/miniatures/armes/carabine.png"
+    },
+    "pm": {
+      "nom": "Pistolet-mitrailleur",
+      "fichier": "assets3d/armes/pm.glb",
+      "miniature": "assets3d/miniatures/armes/pm.png"
+    },
+    "ak": {
+      "nom": "Fusil d'assaut",
+      "fichier": "assets3d/armes/ak.glb",
+      "miniature": "assets3d/miniatures/armes/ak.png"
+    },
+    "pompe": {
+      "nom": "Fusil à pompe",
+      "fichier": "assets3d/armes/pompe.glb",
+      "miniature": "assets3d/miniatures/armes/pompe.png"
+    },
+    "pompe_scie": {
+      "nom": "Fusil à canon scié",
+      "fichier": "assets3d/armes/pompe_scie.glb",
+      "miniature": "assets3d/miniatures/armes/pompe_scie.png"
+    },
+    "precision": {
+      "nom": "Fusil de précision",
+      "fichier": "assets3d/armes/precision.glb",
+      "miniature": "assets3d/miniatures/armes/precision.png"
+    },
+    "chasse": {
+      "nom": "Fusil de chasse à lunette",
+      "fichier": "assets3d/armes/chasse.glb",
+      "miniature": "assets3d/miniatures/armes/chasse.png"
+    },
+    "mitrailleuse": {
+      "nom": "Mitrailleuse",
+      "fichier": "assets3d/armes/mitrailleuse.glb",
+      "miniature": "assets3d/miniatures/armes/mitrailleuse.png"
+    },
+    "pistolet": {
+      "nom": "Pistolet",
+      "fichier": "assets3d/armes/pistolet.glb",
+      "miniature": "assets3d/miniatures/armes/pistolet.png"
+    },
+    "revolver_or": {
+      "nom": "Revolver doré",
+      "fichier": "assets3d/armes/revolver_or.glb",
+      "miniature": "assets3d/miniatures/armes/revolver_or.png"
+    },
+    "taser": {
+      "nom": "Taser",
+      "fichier": "assets3d/armes/taser.glb",
+      "miniature": "assets3d/miniatures/armes/taser.png"
+    },
+    "bouclier": {
+      "nom": "Bouclier balistique",
+      "fichier": "assets3d/armes/bouclier.glb",
+      "miniature": "assets3d/miniatures/armes/bouclier.png"
+    }
+  },
+  "equipements": {
+    "grenade_flash": {
+      "nom": "Grenade flash",
+      "fichier": "assets3d/equipements/grenade_flash.glb",
+      "miniature": "assets3d/miniatures/equipements/grenade_flash.png"
+    },
+    "grenade_fumee": {
+      "nom": "Grenade fumigène",
+      "fichier": "assets3d/equipements/grenade_fumee.glb",
+      "miniature": "assets3d/miniatures/equipements/grenade_fumee.png"
+    },
+    "trousse_medicale": {
+      "nom": "Trousse médicale",
+      "fichier": "assets3d/equipements/trousse_medicale.glb",
+      "miniature": "assets3d/miniatures/equipements/trousse_medicale.png"
+    },
+    "charge_breche": {
+      "nom": "Charge de brèche",
+      "fichier": "assets3d/equipements/charge_breche.glb",
+      "miniature": "assets3d/miniatures/equipements/charge_breche.png"
+    },
+    "megaphone": {
+      "nom": "Mégaphone",
+      "fichier": "assets3d/equipements/megaphone.glb",
+      "miniature": "assets3d/miniatures/equipements/megaphone.png"
+    },
+    "radio": {
+      "nom": "Radio",
+      "fichier": "assets3d/equipements/radio.glb",
+      "miniature": "assets3d/miniatures/equipements/radio.png"
+    },
+    "menottes": {
+      "nom": "Menottes",
+      "fichier": "assets3d/equipements/menottes.glb",
+      "miniature": "assets3d/miniatures/equipements/menottes.png"
+    }
+  },
+  "objets": {
+    "bureau": {
+      "nom": "Bureau",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/bureau.glb",
+      "miniature": "assets3d/miniatures/objets/bureau.png"
+    },
+    "chaise": {
+      "nom": "Chaise de bureau",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/chaise.glb",
+      "miniature": "assets3d/miniatures/objets/chaise.png"
+    },
+    "plante": {
+      "nom": "Plante",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/plante.glb",
+      "miniature": "assets3d/miniatures/objets/plante.png"
+    },
+    "canape": {
+      "nom": "Canapé",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/canape.glb",
+      "miniature": "assets3d/miniatures/objets/canape.png"
+    },
+    "banc": {
+      "nom": "Banc d'attente",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/banc.glb",
+      "miniature": "assets3d/miniatures/objets/banc.png"
+    },
+    "distributeur": {
+      "nom": "Distributeur de billets",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/distributeur.glb",
+      "miniature": "assets3d/miniatures/objets/distributeur.png"
+    },
+    "pilier": {
+      "nom": "Pilier",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/pilier.glb",
+      "miniature": "assets3d/miniatures/objets/pilier.png"
+    },
+    "cordon": {
+      "nom": "Cordon de file d'attente",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/cordon.glb",
+      "miniature": "assets3d/miniatures/objets/cordon.png"
+    },
+    "fontaine": {
+      "nom": "Fontaine à eau",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/fontaine.glb",
+      "miniature": "assets3d/miniatures/objets/fontaine.png"
+    },
+    "casiers_coffre": {
+      "nom": "Coffres individuels",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/casiers_coffre.glb",
+      "miniature": "assets3d/miniatures/objets/casiers_coffre.png"
+    },
+    "palette_billets": {
+      "nom": "Palette de billets",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/palette_billets.glb",
+      "miniature": "assets3d/miniatures/objets/palette_billets.png"
+    },
+    "lingots": {
+      "nom": "Lingots d'or",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/lingots.glb",
+      "miniature": "assets3d/miniatures/objets/lingots.png"
+    },
+    "sac_argent": {
+      "nom": "Sac d'argent",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/sac_argent.glb",
+      "miniature": "assets3d/miniatures/objets/sac_argent.png"
+    },
+    "chariot": {
+      "nom": "Chariot à billets",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/chariot.glb",
+      "miniature": "assets3d/miniatures/objets/chariot.png"
+    },
+    "etagere": {
+      "nom": "Bibliothèque",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/etagere.glb",
+      "miniature": "assets3d/miniatures/objets/etagere.png"
+    },
+    "armoire_classeur": {
+      "nom": "Armoire à dossiers",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/armoire_classeur.glb",
+      "miniature": "assets3d/miniatures/objets/armoire_classeur.png"
+    },
+    "ecrans_securite": {
+      "nom": "Poste de vidéosurveillance",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/ecrans_securite.glb",
+      "miniature": "assets3d/miniatures/objets/ecrans_securite.png"
+    },
+    "serveur": {
+      "nom": "Baie serveur",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/serveur.glb",
+      "miniature": "assets3d/miniatures/objets/serveur.png"
+    },
+    "vestiaires": {
+      "nom": "Casiers vestiaires",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/vestiaires.glb",
+      "miniature": "assets3d/miniatures/objets/vestiaires.png"
+    },
+    "camera": {
+      "nom": "Caméra de surveillance",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/camera.glb",
+      "miniature": "assets3d/miniatures/objets/camera.png"
+    },
+    "extincteur": {
+      "nom": "Extincteur",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/extincteur.glb",
+      "miniature": "assets3d/miniatures/objets/extincteur.png"
+    },
+    "poubelle": {
+      "nom": "Poubelle",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/poubelle.glb",
+      "miniature": "assets3d/miniatures/objets/poubelle.png"
+    },
+    "tapis": {
+      "nom": "Tapis d'entrée",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/tapis.glb",
+      "miniature": "assets3d/miniatures/objets/tapis.png"
+    },
+    "table_basse": {
+      "nom": "Table basse",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/table_basse.glb",
+      "miniature": "assets3d/miniatures/objets/table_basse.png"
+    },
+    "poste_guichet": {
+      "nom": "Poste de guichetier",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/poste_guichet.glb",
+      "miniature": "assets3d/miniatures/objets/poste_guichet.png"
+    },
+    "barriere": {
+      "nom": "Barrière de police",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/barriere.glb",
+      "miniature": "assets3d/miniatures/objets/barriere.png"
+    },
+    "lampadaire": {
+      "nom": "Lampadaire",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/lampadaire.glb",
+      "miniature": "assets3d/miniatures/objets/lampadaire.png"
+    },
+    "cone": {
+      "nom": "Cône de signalisation",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/cone.glb",
+      "miniature": "assets3d/miniatures/objets/cone.png"
+    },
+    "caisse": {
+      "nom": "Caisse en bois",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/caisse.glb",
+      "miniature": "assets3d/miniatures/objets/caisse.png"
+    },
+    "palette_caisses": {
+      "nom": "Palette de caisses",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/palette_caisses.glb",
+      "miniature": "assets3d/miniatures/objets/palette_caisses.png"
+    },
+    "rayonnage": {
+      "nom": "Rayonnage industriel",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/rayonnage.glb",
+      "miniature": "assets3d/miniatures/objets/rayonnage.png"
+    },
+    "table_labo": {
+      "nom": "Table de laboratoire",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/table_labo.glb",
+      "miniature": "assets3d/miniatures/objets/table_labo.png"
+    },
+    "futs": {
+      "nom": "Fûts",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/futs.glb",
+      "miniature": "assets3d/miniatures/objets/futs.png"
+    },
+    "chariot_elevateur": {
+      "nom": "Chariot élévateur",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/chariot_elevateur.glb",
+      "miniature": "assets3d/miniatures/objets/chariot_elevateur.png"
+    },
+    "lit_hopital": {
+      "nom": "Lit d'hôpital",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/lit_hopital.glb",
+      "miniature": "assets3d/miniatures/objets/lit_hopital.png"
+    },
+    "table_reunion": {
+      "nom": "Table de réunion",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/table_reunion.glb",
+      "miniature": "assets3d/miniatures/objets/table_reunion.png"
+    },
+    "arbre": {
+      "nom": "Arbre",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/arbre.glb",
+      "miniature": "assets3d/miniatures/objets/arbre.png"
+    },
+    "haie": {
+      "nom": "Haie",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/haie.glb",
+      "miniature": "assets3d/miniatures/objets/haie.png"
+    },
+    "voiture_civile": {
+      "nom": "Voiture civile",
+      "categorie": "vehicules",
+      "fichier": "assets3d/vehicules/voiture_civile.glb",
+      "miniature": "assets3d/miniatures/vehicules/voiture_civile.png"
+    },
+    "plan_travail": {
+      "nom": "Plan de travail",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/plan_travail.glb",
+      "miniature": "assets3d/miniatures/objets/plan_travail.png"
+    },
+    "lit": {
+      "nom": "Lit double",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/lit.glb",
+      "miniature": "assets3d/miniatures/objets/lit.png"
+    },
+    "conteneur_rouge": {
+      "nom": "Conteneur rouge",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/conteneur_rouge.glb",
+      "miniature": "assets3d/miniatures/objets/conteneur_rouge.png"
+    },
+    "conteneur_bleu": {
+      "nom": "Conteneur bleu",
+      "categorie": "objets",
+      "fichier": "assets3d/objets/conteneur_bleu.glb",
+      "miniature": "assets3d/miniatures/objets/conteneur_bleu.png"
+    },
+    "voiture_police": {
+      "nom": "Voiture de police",
+      "categorie": "vehicules",
+      "fichier": "assets3d/vehicules/voiture_police.glb",
+      "miniature": "assets3d/miniatures/vehicules/voiture_police.png"
+    },
+    "fourgon_swat": {
+      "nom": "Fourgon d'intervention",
+      "categorie": "vehicules",
+      "fichier": "assets3d/vehicules/fourgon_swat.glb",
+      "miniature": "assets3d/miniatures/vehicules/fourgon_swat.png"
+    },
+    "fourgon_braqueurs": {
+      "nom": "Fourgon des braqueurs",
+      "categorie": "vehicules",
+      "fichier": "assets3d/vehicules/fourgon_braqueurs.glb",
+      "miniature": "assets3d/miniatures/vehicules/fourgon_braqueurs.png"
+    }
+  },
+  "cartes": {
+    "banque": {
+      "nom": "Braquage à la Banque Centrale",
+      "fichier": "assets3d/cartes/banque.glb",
+      "miniature": "assets3d/miniatures/cartes/banque.png",
+      "donnees": "assets/cartes/banque/banque.json",
+      "metresParTuile": 1.25
+    },
+    "bureaux": {
+      "nom": "Siège de Helios Conseil",
+      "fichier": "assets3d/cartes/bureaux.glb",
+      "miniature": "assets3d/miniatures/cartes/bureaux.png",
+      "donnees": "assets/cartes/bureaux/bureaux.json",
+      "metresParTuile": 1.25
+    },
+    "clinique": {
+      "nom": "Clinique Saint-Roch",
+      "fichier": "assets3d/cartes/clinique.glb",
+      "miniature": "assets3d/miniatures/cartes/clinique.png",
+      "donnees": "assets/cartes/clinique/clinique.json",
+      "metresParTuile": 1.25
+    },
+    "entrepot": {
+      "nom": "Entrepôt 14 — port autonome",
+      "fichier": "assets3d/cartes/entrepot.glb",
+      "miniature": "assets3d/miniatures/cartes/entrepot.png",
+      "donnees": "assets/cartes/entrepot/entrepot.json",
+      "metresParTuile": 1.25
+    },
+    "villa": {
+      "nom": "Villa du Baron",
+      "fichier": "assets3d/cartes/villa.glb",
+      "miniature": "assets3d/miniatures/cartes/villa.png",
+      "donnees": "assets/cartes/villa/villa.json",
+      "metresParTuile": 1.25
+    }
+  }
+}
